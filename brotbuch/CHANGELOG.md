@@ -1,5 +1,9 @@
 # Änderungen
 
+## 2.5.2 (28.12.2026)
+
+- Mit einem Hintergrundbild wird das große Brot oben ausgeblendet, damit das Motiv frei zu sehen ist.
+
 ## 2.5.1 (28.12.2026)
 
 - Hintergrundbilder drehen sich jetzt alle ums Brot: Holzofen, Brotregal und Backtisch sind neu, Bergsee, Abendrot, Sternennacht und Wald sind weg.

@@ -60,6 +60,7 @@ form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:10p
 .sw{display:grid;grid-template-columns:repeat(6,minmax(0,52px));gap:clamp(8px,2.4vw,16px)}.sw label{cursor:pointer}.sw i{display:block;aspect-ratio:1;border-radius:50%;background-size:cover;background-position:center;border:1px solid #8886}
 .modes input:checked+i,.sw input:checked+i{outline:3px solid var(--link);outline-offset:3px}#set input:focus-visible+i{box-shadow:0 0 0 9px var(--sun)}
 .top{background:var(--scrim,linear-gradient(#0000,#0000)),var(--pic,linear-gradient(#0000,#0000)) center/cover no-repeat,var(--blue)}
+:root[data-pic] #art{display:none}:root[data-pic] .hero{grid-template-columns:minmax(0,1fr);min-height:190px;align-items:start}:root[data-pic] .hero p{max-width:26em}
 :root[data-color]{--blue:light-dark(var(--h1),color-mix(in oklab,var(--h1) 68%,#000));--shelf:light-dark(color-mix(in oklab,var(--h1) 14%,#fff),color-mix(in oklab,var(--h1) 24%,#0c0d16));--line:light-dark(color-mix(in oklab,var(--h1) 28%,#fff),color-mix(in oklab,var(--h1) 48%,#15172a));--link:light-dark(var(--h1),color-mix(in oklab,var(--h1) 45%,#fff));--bg:light-dark(#fff,color-mix(in oklab,var(--h1) 11%,#0a0b13));--card:light-dark(#fff,color-mix(in oklab,var(--h1) 17%,#0d0e18))}
 .day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px 36px;margin-top:24px;grid-template-rows:auto 1fr}#res{grid-row:span 2}.gap{margin-top:30px}.day select{width:100%;margin-top:4px}
 .pick li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.pick b{line-height:1.2}.pick .cnt{flex:none;gap:6px}.pick+label{display:block;margin-top:16px}
@@ -227,7 +228,7 @@ function setColor(k){const el=document.documentElement,st=el.style;let c='',pic=
  if(SCENES[k]){c=SCENES[k][1];pic=svg(SCENES[k][2]());scrim='linear-gradient(#0a0c1ea6,#0a0c1e73)'}
  else if(PRIDE[k]){const p=PRIDE[k][2];c=PRIDE[k][1];pic=`linear-gradient(100deg,${p.join(',')})`;scrim=`linear-gradient(90deg,${p.map((x,i)=>`${x} ${i*100/p.length}% ${(i+1)*100/p.length}%`).join(',')}) bottom/100% 8px no-repeat,linear-gradient(#0a0c1e99,#0a0c1e99)`}
  else if(k&&COLORS[k])c=COLORS[k][1];else k='';
- if(k)el.dataset.color=k;else delete el.dataset.color;
+ if(k)el.dataset.color=k;else delete el.dataset.color;el.toggleAttribute('data-pic',!!SCENES[k]);
  for(const[n,v]of[['--h1',c],['--pic',pic],['--scrim',scrim]])v?st.setProperty(n,v):st.removeProperty(n);
  if($('#cname'))$('#cname').textContent=(SCENES[k]||PRIDE[k]||COLORS[k])[0]}
 function lookInit(){const d=document.documentElement.dataset,cur=d.color||'';
