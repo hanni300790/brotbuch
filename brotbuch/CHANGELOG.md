@@ -1,5 +1,10 @@
 # Änderungen
 
+## 2.1.0
+
+- Darstellung wählbar: Automatisch, Hell oder Dunkel (je Gerät gespeichert).
+- Die App beendet sich beim Stoppen sauber.
+
 ## 2.0.0
 
 - Erste Version über GitHub.

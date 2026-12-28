@@ -1,6 +1,6 @@
 """Unser Brotbuch: kleiner Server für Home Assistant.
 Port 8099: nur Home Assistant (Ingress). Port 8080: nur mit gültiger Cloudflare-Access-Anmeldung."""
-import json, os, re, threading, time, urllib.request
+import json, os, re, signal, sys, threading, time, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import parse_qs
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -241,6 +241,7 @@ def loop():
 
 
 if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, lambda *a: sys.exit(0))  # sauber beenden, wenn Home Assistant die App stoppt
     threading.Thread(target=loop, daemon=True).start()
     ext = ThreadingHTTPServer(("0.0.0.0", 8080), Access)
     threading.Thread(target=ext.serve_forever, daemon=True).start()
