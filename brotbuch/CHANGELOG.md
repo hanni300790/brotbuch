@@ -3,6 +3,7 @@
 ## 2.1.1
 
 - Mehle im Vorrat sind alphabetisch sortiert, auch selbst hinzugefügte.
+- Apfelsaft und Honig haben im Glas die passende Farbe.
 
 ## 2.1.0
 
