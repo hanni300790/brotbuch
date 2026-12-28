@@ -3,7 +3,7 @@
 ## 3.0.0 (29.12.2026)
 
 - Neuer Bereich "Zeitplan": alle Schritte vom Auffrischen des Sauerteigs über Kochstück, Mischen, Falten und Gare bis zum Backen mit und ohne Deckel.
-- Planen nach Startzeit oder nach der Uhrzeit, zu der das Brot fertig sein soll, auch für mehrere Brote zusammen. Die Nachtruhe bleibt möglichst frei.
+- Planen nach Startzeit oder nach der Uhrzeit, zu der das Brot fertig sein soll, auch für mehrere Brote zusammen: Teige gemeinsam mischen, nacheinander backen.
 - Laufenden Plan abhaken, verschieben und in den Kalender übernehmen.
 
 ## 2.6.0 (28.12.2026)

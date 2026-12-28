@@ -63,7 +63,7 @@ def clean_cfg(c):
     """Vorgaben für den Zeitplan."""
     hm = lambda x, e: x if isinstance(x, str) and re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", x) else e
     whole = lambda x, lo, hi, e: x if type(x) is int and lo <= x <= hi else e
-    return {"cap": whole(c.get("cap"), 1, 4, 2), "sour": c.get("sour") is not False, "sh": whole(c.get("sh"), 1, 48, 8), "from": hm(c.get("from"), "22:00"), "to": hm(c.get("to"), "06:00")}
+    return {"cap": whole(c.get("cap"), 1, 4, 1), "sour": c.get("sour") is not False, "sh": whole(c.get("sh"), 1, 48, 24), "night": c.get("night") is True, "from": hm(c.get("from"), "22:00"), "to": hm(c.get("to"), "06:00")}
 
 
 def clean_run(run):

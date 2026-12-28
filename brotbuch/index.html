@@ -141,7 +141,7 @@ const learn=()=>{for(const [n] of R.flatMap(r=>[...r.z,...(r.ks?[[r.ks[1]]]:[])]
  BASE.splice(i,0,n);EX.splice(i,0,[n]);if(so)SOUR.push(n)}};
 let S={who:0,p:[]},LOG=[];
 const ver=[0],sent=[''],chain=[Promise.resolve()];
-const norm=(d,i)=>{const o=d?.s||{},n={};for(const x of EX)n[x[0]]=o[x[0]]??0;return{s:{...n,...Object.fromEntries(Object.entries(o).filter(([k])=>!(k in n)))},f:d?.f||[],t:d?.t||{},n:d?.n||'',run:d?.run||null,c:{cap:2,sour:true,sh:8,from:'22:00',to:'06:00',...d?.c},r:d?.r||{on:false,day:6,last:'',ref:''}}};
+const norm=(d,i)=>{const o=d?.s||{},n={};for(const x of EX)n[x[0]]=o[x[0]]??0;return{s:{...n,...Object.fromEntries(Object.entries(o).filter(([k])=>!(k in n)))},f:d?.f||[],t:d?.t||{},n:d?.n||'',run:d?.run||null,c:{cap:1,sour:true,sh:24,night:false,from:'22:00',to:'06:00',...d?.c},r:d?.r||{on:false,day:6,last:'',ref:''}}};
 const pack=p=>JSON.stringify({s:p.s,f:p.f,r:p.r,t:p.t,n:p.n,c:p.c,run:p.run});
 const take=(i,x)=>{ver[i]=x.v;S.p[i]=norm(x.d,i);sent[i]=pack(S.p[i])};
 function save(){S.p.forEach((p,i)=>{if(p&&pack(p)!==sent[i])chain[i]=chain[i].then(()=>push(i))})}
@@ -289,29 +289,31 @@ function draw(){
  if(V.view==='b')dayView();if(V.view==='p')planView();nextBar();reminder();save()}
 const T=d=>d.toLocaleString('de-DE',{weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
 const MIN=6e4,HM=d=>d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),DAY=d=>{const n=Math.round((new Date(d).setHours(12,0,0,0)-new Date().setHours(12,0,0,0))/864e5);return(n===0?'Heute, ':n===1?'Morgen, ':n===-1?'Gestern, ':'')+d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})},WHEN=d=>{const n=Math.round((new Date(d).setHours(12,0,0,0)-new Date().setHours(12,0,0,0))/864e5);return(n===0?'heute':n===1?'morgen':d.toLocaleDateString('de-DE',{weekday:'long'}))+' '+HM(d)};
-const cfg=()=>P().c,toMin=s=>+s.slice(0,2)*60+ +s.slice(3),night=d=>{const m=d.getHours()*60+d.getMinutes(),a=toMin(cfg().from),b=toMin(cfg().to);return a===b?false:a<b?m>=a&&m<b:m>=a||m<b};
+const cfg=()=>P().c,toMin=s=>+s.slice(0,2)*60+ +s.slice(3),night=d=>{if(!cfg().night)return false;const m=d.getHours()*60+d.getMinutes(),a=toMin(cfg().from),b=toMin(cfg().to);return a===b?false:a<b?m>=a&&m<b:m>=a||m<b};
 const dur=m=>m<60?`${m} Min.`:`${Math.floor(m/60)} Std.${m%60?` ${m%60} Min.`:''}`,rng=([a,b])=>a===b?a:`${a}–${b}`;
-/* Backgänge: gleiche Art (Topf/Kastenform) zusammen, höchstens "cap" Brote gleichzeitig. */
-function slots(sel){const out=[];for(const art of ['topf','form']){let cur=null,free=0;for(const[r,k]of sel.filter(([r])=>(r.lid?'topf':'form')===art))for(let i=0;i<k;i++){if(!free){cur={art,b:[]};out.push(cur);free=cfg().cap}free--;const e=cur.b.find(x=>x[0]===r);e?e[1]++:cur.b.push([r,1])}}
- let t=0;for(const s of out){s.at=t;s.len=Math.max(...s.b.map(([r])=>r.lid+r.open[0]));t+=s.len+15}return out}
-function choose(a,b,want,now){let best=null;for(let t=a;t<=b;t+=15*MIN){const d=new Date(t),bad=(t<now?2:0)+(night(d)?1:0),v=[bad,Math.abs(t-want)];if(!best||v[0]<best.v[0]||v[0]===best.v[0]&&v[1]<best.v[1])best={t,v}}return best.t}
+/* Alle Teige werden zusammen gemischt. Gebacken wird nacheinander, höchstens "cap" Brote gleicher Art zugleich; wer wartet, reift länger. */
+function slots(sel){const u=sel.flatMap(([r,k])=>Array.from({length:k},()=>({r,art:r.lid?'topf':'form',rdy:(r.rest+r.proof)*60}))).sort((a,b)=>a.rdy-b.rdy||(a.art<b.art?1:a.art>b.art?-1:0)||a.r.n.localeCompare(b.r.n,'de')),out=[];
+ for(const x of u){let s=out[out.length-1];if(!s||s.art!==x.art||s.n>=cfg().cap){s={art:x.art,n:0,b:[],rdy:0};out.push(s)}s.n++;s.rdy=Math.max(s.rdy,x.rdy);const e=s.b.find(y=>y[0]===x.r);e?e[1]++:s.b.push([x.r,1])}
+ let t=0;for(const s of out){s.at=Math.max(s.rdy,t);s.len=Math.max(...s.b.map(([r])=>r.lid+r.open[0]));t=s.at+s.len+15}return out}
+function choose(a,b,want,now){let best=null;for(let t=a;t<=b;t+=15*MIN){const d=new Date(t),h=d.getHours(),bad=(t<now?2:0)+(night(d)?1:0)+(h<6||h>22?.5:0),v=[bad,Math.abs(t-want)];if(!best||v[0]<best.v[0]||v[0]===best.v[0]&&v[1]<best.v[1])best={t,v}}return best.t}
 function build(sel,mode,at){const sl=slots(sel);if(!sl.length)return null;const now=Date.now()-5*MIN,bat=[];
- sl.forEach((s,i)=>s.b.forEach(([r,k])=>bat.push({r,k,s,i,mix:s.at-(r.rest+r.proof)*60})));
+ sl.forEach((s,i)=>s.b.forEach(([r,k])=>bat.push({r,k,s,i,mix:0,more:s.at-(r.rest+r.proof)*60})));
  const first=Math.min(...bat.map(b=>b.mix)),last=sl[sl.length-1],end=last.at+last.len,off=+at-(mode==='start'?first:end)*MIN,abs=m=>off+m*MIN,steps=[];
  const add=(kind,t,x,s,who,w)=>{const o=steps.find(e=>e.t===t&&e.x===x&&e.s===s);if(o){if(who)o.who.push(who)}else steps.push({kind,t,x,s,who:who?[who]:[],w})};
- const name=b=>(b.k>1?b.k+' × ':'')+b.r.n;
+ const name=b=>(b.k>1?b.k+' × ':'')+b.r.n,all=new Map();for(const b of bat){const a=all.get(b.r)||{...b,k:0};a.k+=b.k;all.set(b.r,a)}
  if(cfg().sour){const by={};for(const b of bat)for(const[n]of b.r.z)if(SOUR.includes(n)){const m=ALT[n]&&!P().s[n]&&P().s[ALT[n]]?ALT[n]:n;(by[m]??=[]).push(b)}
   for(const[n,l]of Object.entries(by))add('sour',abs(Math.min(...l.map(b=>b.mix))-cfg().sh*60),n+' auffrischen',`${dur(cfg().sh*60)} vor dem Mischen`,'')}
  for(const[n,m,,c]of cookAll(sel))if(c){const mx=abs(Math.min(...bat.filter(b=>b.r.ks?.[0]===n).map(b=>b.mix))),a=mx-1440*MIN,z=mx-135*MIN;
   add('cook',choose(a,z,mx-180*MIN,now),'Mehlkochstück kochen',`${c*KM} g ${m}, ${c*KW} g Wasser und ${c*KSALZ} g Salz. Danach mindestens 2 Std. auskühlen lassen.`,'',[a<now&&z>now?round(now,15):a,z])}
- for(const b of bat){const r=b.r,mix=abs(b.mix),frm=mix+r.rest*60*MIN,bk=abs(b.s.at),nm=name(b),pot=r.lid>0,deg=(r.steps||[]).join(' ').match(/auf (\d+) °C herunter/)?.[1]||'230';
+ for(const b of all.values()){const r=b.r,mix=abs(b.mix),frm=mix+r.rest*60*MIN,nm=name(b),pot=r.lid>0;
   add('mix',mix,'Zutaten wiegen und Teig mischen',`Danach ${r.rest} Std. abgedeckt ruhen lassen`,nm);
   r.fold.forEach(([x,y],i)=>{const a=mix+x*60*MIN,z=mix+y*60*MIN;add('fold',choose(a,z,a+(z-a)/3,now),r.fold.length>1?`${i+1}. Mal dehnen und falten`:'Dehnen und falten',/ein- bis zweimal/.test((r.steps||[]).join(' '))?'Ein- bis zweimal in diesem Zeitraum':'',nm,[a,z])});
-  add('form',frm,pot?'Kugel formen und in den Gärkorb legen':'Länglich formen und in die Kastenform legen',`Danach ${r.proof} Std. Gare`,nm);
-  add('oven',bk,pot?'In den heißen Topf, Deckel drauf':'Kastenform in den Ofen',pot?`Auf ${deg} °C herunterschalten, ${r.lid} Min. mit Deckel backen`:`Auf ${deg} °C herunterschalten, ${rng(r.open)} Min. backen`,nm);
+  add('form',frm,pot?'Kugel formen und in den Gärkorb legen':'Länglich formen und in die Kastenform legen',`Danach ${r.proof} Std. Gare`,nm)}
+ for(const b of bat){const r=b.r,bk=abs(b.s.at),nm=name(b),pot=r.lid>0,deg=(r.steps||[]).join(' ').match(/auf (\d+) °C herunter/)?.[1]||'230';
+  add('oven',bk,pot?'In den heißen Topf, Deckel drauf':'Kastenform in den Ofen',pot?`Auf ${deg} °C herunterschalten, ${r.lid} Min. mit Deckel backen`:`Auf ${deg} °C herunterschalten, ${rng(r.open)} Min. backen`,nm+(b.more>4?` (${dur(b.more)} länger gereift)`:''));
   if(pot)add('lid',bk+r.lid*MIN,'Deckel abnehmen',`Noch ${rng(r.open)} Min. ohne Deckel backen`,nm);
   add('done',bk+(r.lid+r.open[0])*MIN,pot?'Brot herausholen':'Brot aus der Form holen',r.open[1]>r.open[0]?`Spätestens nach weiteren ${r.open[1]-r.open[0]} Min. Dann auf dem Gitter auskühlen lassen`:'Auf dem Gitter auskühlen lassen',nm)}
- sl.forEach((s,i)=>add('heat',abs(i?s.at-15:-45),i?'Ofen wieder auf 250 °C bringen':'Ofen auf 250 °C vorheizen',s.art==='topf'?'Topf mit aufheizen':'',''));
+ sl.forEach((s,i)=>add('heat',abs(i&&s.at-sl[i-1].at-sl[i-1].len<=45?s.at-15:s.at-45),i&&s.at-sl[i-1].at-sl[i-1].len<=45?'Ofen wieder auf 250 °C bringen':'Ofen auf 250 °C vorheizen',s.art==='topf'?'Topf mit aufheizen':'',''));
  const ord=['done','lid','sour','cook','fold','form','heat','oven','mix'];steps.sort((a,b)=>a.t-b.t||ord.indexOf(a.kind)-ord.indexOf(b.kind));
  return{steps,bat,abs,start:steps[0].t,end:abs(end),mix:abs(first),late:steps.filter(s=>s.t<now),dark:steps.filter(s=>night(new Date(s.t)))}}
 const round=(t,m=30)=>Math.ceil(t/(m*MIN))*m*MIN;
@@ -332,12 +334,12 @@ function planView(){const el=$('#zp');if(P().run){runView(el);return}
  <label class="chk" style="margin-top:12px"><input type="checkbox" id="psour" ${c.sour?'checked':''}> Sauerteig vorher auffrischen</label>
  ${c.sour?`<div class="amt"><input id="psh" type="number" min="1" max="48" inputmode="numeric" value="${c.sh}" style="width:80px" aria-label="Stunden vorher"><span>Stunden vor dem Mischen</span></div>`:''}
  ${n>1?`<label for="pcap" class="lb">Brote gleichzeitig im Ofen</label><select id="pcap">${[1,2,3,4].map(x=>`<option ${x===c.cap?'selected':''}>${x}</option>`).join('')}</select>`:''}
- <p class="lb">Nachtruhe, möglichst nichts zu tun</p><div class="amt"><input id="pfrom" type="time" value="${c.from}" aria-label="Nachtruhe von"><span>bis</span><input id="pto" type="time" value="${c.to}" aria-label="Nachtruhe bis"></div></div>
- <div>${!p?'<p class="state no">Bitte Datum und Uhrzeit eintragen.</p>':`<p class="state ${bad?'no':''}">${bad?(p.late.length?`${esc(p.late[0].x)} wäre schon ${WHEN(new Date(p.late[0].t))} dran gewesen.`:`${p.dark.length===1?'Ein Schritt fällt':p.dark.length+' Schritte fallen'} in die Nachtruhe.`):`Los geht’s ${WHEN(new Date(p.start))}, fertig ${WHEN(new Date(p.end))}.`}</p>
- ${bad?(alt?`<button class="main" data-at="${loc(new Date(alt[0]))}" style="margin-top:12px">Passt besser: ${V.mode==='start'?'Teig':'fertig'} ${WHEN(new Date(alt[0]))}</button>`:'<p class="soft" style="margin-top:10px">Ohne einen Schritt in der Nachtruhe geht es mit diesen Broten nicht.</p>'):''}
+ <label class="chk" style="margin-top:14px"><input type="checkbox" id="pnight" ${c.night?'checked':''}> Nachts nichts einplanen</label><div class="amt" ${c.night?'':'hidden'}><input id="pfrom" type="time" value="${c.from}" aria-label="Nachtruhe von"><span>bis</span><input id="pto" type="time" value="${c.to}" aria-label="Nachtruhe bis"></div></div>
+ <div>${!p?'<p class="state no">Bitte Datum und Uhrzeit eintragen.</p>':`<p class="state ${bad?'no':''}">${bad?(p.late.length?`${esc(p.late[0].x)} wäre schon ${WHEN(new Date(p.late[0].t))} dran gewesen.`:`${p.dark.length===1?'Ein Schritt fällt':p.dark.length+' Schritte fallen'} in die Nacht.`):`Los geht’s ${WHEN(new Date(p.start))}, fertig ${WHEN(new Date(p.end))}.`}</p>
+ ${bad?(alt?`<button class="main" data-at="${loc(new Date(alt[0]))}" style="margin-top:12px">Passt besser: ${V.mode==='start'?'Teig':'fertig'} ${WHEN(new Date(alt[0]))}</button>`:'<p class="soft" style="margin-top:10px">Ohne einen Schritt in der Nacht geht es mit diesen Broten nicht.</p>'):''}
  ${lack?`<p class="miss" style="margin-top:12px">Es ${lack===1?'fehlt noch 1 Zutat':`fehlen noch ${lack} Zutaten`}. <button class="lnk" data-view="b">Einkaufsliste ansehen</button></p>`:''}
- <div class="bars">${p.bat.map(b=>`<div><small>${(b.k>1?b.k+' × ':'')+b.r.n}</small><div>${seg(b.r.rest,'b1',`Ruhe ${b.r.rest} Std.`)}${seg(b.r.proof,'b2',`Gare ${b.r.proof} Std.`)}${seg(1,'b3',`${b.r.lid+b.r.open[0]} Min.`)}</div></div>`).join('')}</div>
- <ul class="tl">${list2(p.steps,s=>`<li class="${s.t<Date.now()-5*MIN?'past':night(new Date(s.t))?'dark':''}"><time>${HM(new Date(s.t))}</time>${icon(s.kind)}<div>${body(s,s.who.join(', '))}${night(new Date(s.t))?'<em>In der Nachtruhe</em>':''}</div></li>`)}</ul>
+ <div class="bars">${p.bat.map(b=>`<div><small>${(b.k>1?b.k+' × ':'')+b.r.n}</small><div>${seg(b.r.rest,'b1',`Ruhe ${b.r.rest} Std.`)}${seg(b.r.proof+b.more/60,'b2',`Gare ${dur(b.r.proof*60+b.more)}`)}${seg(1,'b3',`${b.r.lid+b.r.open[0]} Min.`)}</div></div>`).join('')}</div>
+ <ul class="tl">${list2(p.steps,s=>`<li class="${s.t<Date.now()-5*MIN?'past':night(new Date(s.t))?'dark':''}"><time>${HM(new Date(s.t))}</time>${icon(s.kind)}<div>${body(s,s.who.join(', '))}${night(new Date(s.t))?'<em>In der Nacht</em>':''}</div></li>`)}</ul>
  <button class="main gap" id="prun">Diesen Plan starten</button>`}</div></div>`}
 function runView(el){const run=P().run,st=run.steps,i=st.findIndex(s=>!s.d),nx=st[i],late=nx&&nx.t<Date.now()-10*MIN;
  el.innerHTML=`<div class="zg"><div>${nx?`<div class="next ${late?'late':''}"><small>${late?'Jetzt fällig':'Als Nächstes'}</small><p class="nt">${WHEN(new Date(nx.t))}</p>${icon(nx.kind)}<div class="nb">${body(nx,nx.who)}</div><button class="main" data-tick="${i}">Erledigt</button></div>
@@ -408,7 +410,8 @@ document.addEventListener('change',e=>{const q=e.target.dataset.q;if(q!==undefin
  if(t.id==='addp'&&t.value){P().t={[t.value]:1};V.at='';draw()}
  if(t.id==='pat'){V.at=t.value;planView()}
  if(t.id==='psour'){c.sour=t.checked;draw()}
- if(t.id==='psh'){c.sh=Math.min(48,Math.max(1,Math.round(+t.value||8)));draw()}
+ if(t.id==='psh'){c.sh=Math.min(48,Math.max(1,Math.round(+t.value||24)));draw()}
+ if(t.id==='pnight'){c.night=t.checked;draw()}
  if(t.id==='pcap'){c.cap=+t.value;draw()}
  if((t.id==='pfrom'||t.id==='pto')&&t.value){c[t.id.slice(1)]=t.value;draw()}
  if(t.dataset.done)tick(+t.dataset.done,t.checked)});
