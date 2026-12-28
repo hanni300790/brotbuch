@@ -47,13 +47,15 @@ def store(s, path=STATE):
 def clean(d):
     num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool) and 0 <= x <= 1e7
     day = lambda x: x if isinstance(x, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", x) and date.fromisoformat(x) else ""
-    s, r, f = d["s"], d.get("r") or {}, d.get("f") or []
+    s, r, f, t = d["s"], d.get("r") or {}, d.get("f") or [], d.get("t") or {}
     if not (isinstance(s, dict) and len(s) <= 300 and all(0 < len(k) <= 60 and num(v) for k, v in s.items())):
         raise ValueError("Vorrat ungültig")
     wd = r.get("day", 6)
     if wd not in range(7) or not (len(f) <= 1000 and all(isinstance(x, str) and len(x) <= 60 for x in f)):
         raise ValueError("Daten ungültig")
-    return {"s": s, "f": f, "r": {"on": r.get("on") is True, "day": wd, "last": day(r.get("last")), "ref": day(r.get("ref"))}}
+    if not (isinstance(t, dict) and len(t) <= 100 and all(re.fullmatch(r"[a-z0-9-]{1,40}", k) and v in range(1, 7) for k, v in t.items())):
+        raise ValueError("Backtag ungültig")
+    return {"s": s, "f": f, "t": t, "r": {"on": r.get("on") is True, "day": wd, "last": day(r.get("last")), "ref": day(r.get("ref"))}}
 
 
 def recipes():

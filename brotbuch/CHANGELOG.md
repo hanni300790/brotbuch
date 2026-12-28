@@ -1,5 +1,9 @@
 # Änderungen
 
+## 2.2.0
+
+- Neuer Bereich "Backtag": mehrere Brote zusammenstellen oder vorschlagen lassen, Vorrat gemeinsam prüfen, Einkaufsliste.
+
 ## 2.1.2
 
 - Nüsse, Kerne und Saaten liegen als einzelne Stücke im Glas.
