@@ -54,7 +54,8 @@ input{height:44px;border:2px solid var(--line);border-radius:10px;background:var
 .del{font-size:14px;border:0;background:none!important;text-decoration:underline;color:var(--soft)}
 form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:10px;margin-top:28px;align-items:end;max-width:640px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--sun);color:#141a3a;font-weight:700;text-decoration:none}.btn:focus-visible{outline:3px solid var(--link);outline-offset:2px}
-.look{display:flex;align-items:center;gap:8px;font-size:14px}.look select{background:var(--blue);color:#fff;border-color:#ffffff88;font-size:16px}
+.look{display:grid;gap:6px;margin-top:20px;font-weight:700}.look select{width:100%}
+#set{width:min(460px,calc(100vw - 24px))}
 .day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px 36px;margin-top:24px;grid-template-rows:auto 1fr}#res{grid-row:span 2}.gap{margin-top:30px}.day select{width:100%;margin-top:4px}
 .pick li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.pick b{line-height:1.2}.pick .cnt{flex:none;gap:6px}.pick+label{display:block;margin-top:16px}
 .sugg button{width:100%;text-align:start;margin-top:8px;background:var(--card);font-weight:600;line-height:1.35}.sugg small{display:block;font-size:14px;font-weight:400}
@@ -81,13 +82,13 @@ ul,ol{margin:0;padding:0;list-style:none}.ing li{display:flex;justify-content:sp
 .plan{margin-top:12px}.plan li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.plan time{font-weight:700}
 .cnt{display:flex;align-items:center;gap:10px}.cnt button{width:44px;padding:0}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:auto;max-width:520px;background:#141a3a;color:#fff;border:2px solid var(--sun);border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-@media(max-width:640px){.day{grid-template-columns:minmax(0,1fr);grid-template-rows:none}#res{grid-row:auto}.tabs button{padding:8px 10px}.look span{display:none}.two{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}.hero p{font-size:16px}h1{font-size:32px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.q{grid-column:1/-1}.recipes [data-open]{grid-template-columns:54px minmax(0,1fr);gap:4px 12px;padding-inline:0}.recipes [data-open] svg{width:54px;grid-row:span 2}.recipes em{grid-column:2;justify-self:start;padding:2px 8px}#vr h2{display:none}#vr{padding-top:12px}.tools{margin-top:0}.hero{margin-top:14px}.top{padding-bottom:16px}.chips{gap:6px}.chips button{padding:6px 9px;font-size:14px}.jars{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.jar svg{height:84px}.jar label,.jar strong{min-height:0}.plan li{grid-template-columns:8em minmax(0,1fr)}form{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}form button{grid-column:1/-1}}
+@media(max-width:640px){.day{grid-template-columns:minmax(0,1fr);grid-template-rows:none}#res{grid-row:auto}.tabs button{padding:8px 10px}.two{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}.hero p{font-size:16px}h1{font-size:32px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.q{grid-column:1/-1}.recipes [data-open]{grid-template-columns:54px minmax(0,1fr);gap:4px 12px;padding-inline:0}.recipes [data-open] svg{width:54px;grid-row:span 2}.recipes em{grid-column:2;justify-self:start;padding:2px 8px}#vr h2{display:none}#vr{padding-top:12px}.tools{margin-top:0}.hero{margin-top:14px}.top{padding-bottom:16px}.chips{gap:6px}.chips button{padding:6px 9px;font-size:14px}.jars{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.jar svg{height:84px}.jar label,.jar strong{min-height:0}.plan li{grid-template-columns:8em minmax(0,1fr)}form{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}form button{grid-column:1/-1}}
 </style>
 <script>try{const t=localStorage.getItem("brot-look");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}</script>
 </head>
 <body>
 <header class="band top"><div class="in">
- <div class="row"><strong>Unser Brotbuch</strong><label class="look"><span>Darstellung</span><select id="look" aria-label="Darstellung"><option value="">Automatisch</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label></div>
+ <div class="row"><strong>Unser Brotbuch</strong></div>
  <nav class="tabs" aria-label="Bereiche"><button data-view="r">Rezepte</button><button data-view="b">Backtag</button><button data-view="v">Vorrat</button></nav>
  <div class="hero" id="hero"><div><h1>Was backen wir heute?</h1><p id="sum" aria-live="polite"></p></div><div id="art"></div></div>
 </div></header>
@@ -103,8 +104,10 @@ ul,ol{margin:0;padding:0;list-style:none}.ing li{display:flex;justify-content:sp
 <div class="rem"><h3>Sauerteig auffrischen</h3><label class="chk"><input type="checkbox" id="ron"> Einmal pro Woche erinnern</label><div class="row" id="rset" hidden><label for="rday">Jeden</label><select id="rday"></select><button data-fed>Heute aufgefrischt</button></div><p class="soft" id="rinfo"></p><div id="cal" hidden><p>Damit dein Handy dich von selbst erinnert, leg den Termin einmal in deinem Kalender an.</p><div class="row" style="margin-top:10px"><label for="ctime">Um</label><input id="ctime" type="time" value="10:00" required style="width:130px"><a class="btn" id="ics" href="#">In den Kalender eintragen</a></div><p class="soft" style="margin-top:10px">Der Termin kommt jede Woche. Wenn du Tag oder Uhrzeit änderst, lösche den alten Termin im Kalender und trag ihn neu ein.</p></div></div>
 <form id="add"><div><label for="nname">Weitere Zutat</label><input id="nname" required maxlength="40" placeholder="z. B. Dinkelmehl 630"></div><div><label for="ngram">Gramm</label><input id="ngram" type="number" min="0" inputmode="numeric" required></div><button>Hinzufügen</button></form></div></section>
 </main>
-<footer class="band foot" hidden><div class="in row"><span id="vers"></span><div class="fb"><button id="notes">Versionshinweise</button><button id="tourgo">Rundgang starten</button></div></div></footer>
+<footer class="band foot" hidden><div class="in row"><span id="vers"></span><div class="fb"><button id="setgo">Einstellungen</button><button id="notes">Versionshinweise</button><button id="tourgo">Rundgang starten</button></div></div></footer>
 <dialog id="dlg" aria-labelledby="dtitle"></dialog>
+<dialog id="set" aria-labelledby="stitle"><div class="row"><h2 id="stitle">Einstellungen</h2><button id="sclose">Schließen</button></div>
+<label class="look" for="look">Darstellung<select id="look"><option value="">Automatisch</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label><p class="soft" style="margin-top:8px">„Automatisch“ richtet sich nach deinem Gerät. Die Auswahl gilt nur für dieses Gerät.</p></dialog>
 <dialog id="news" aria-labelledby="ntitle"></dialog>
 <dialog id="tour" aria-labelledby="ttitle"><div id="spot"></div><div id="tcard"></div></dialog>
 <div id="toast" role="status" hidden><span></span><button id="undo">Rückgängig</button></div>
@@ -189,8 +192,7 @@ const TOUR=[
  ['r','#recipes .star','Favoriten','Mit dem Stern merkst du dir deine Lieblingsbrote. Über den Filter „Favoriten“ findest du sie schnell wieder.'],
  ['b','.day>div','Backtag planen','Stell mehrere Brote für einen Tag zusammen. Das Brotbuch prüft den Vorrat für alle zusammen und schreibt dir eine Einkaufsliste.'],
  ['b','.vor','Vorschläge','Keine Idee? Hier stehen Kombinationen, die am besten zu deinem Vorrat passen.'],
- ['r','.look','Hell oder dunkel','Hier stellst du die Darstellung für dieses Gerät um.'],
- ['r','.fb','Alles wiederfinden','Hier unten kannst du den Rundgang neu starten und nachlesen, was sich in jeder Version geändert hat. Viel Spaß beim Backen!']];
+ ['r','.fb','Alles wiederfinden','Hier unten stellst du die Darstellung auf hell oder dunkel, startest den Rundgang neu und liest nach, was sich in jeder Version geändert hat. Viel Spaß beim Backen!']];
 let step=0;
 function tour(){const[v,sel,h,t]=TOUR[step];if(V.view!==v||V.q||V.flour||V.f!=='all'){Object.assign(V,{view:v,q:'',flour:'',f:'all'});$('#find').value='';draw()}
  $('#tcard').innerHTML=`<small>${step+1} von ${TOUR.length}</small><h3 id="ttitle">${h}</h3><p>${t}</p><div class="row">${step===TOUR.length-1?'<span></span>':'<button id="tend">Beenden</button>'}<div class="fb">${step?'<button id="tback">Zurück</button>':''}<button class="main" id="tnext">${!step?'Los geht’s':step===TOUR.length-1?'Fertig':'Weiter'}</button></div></div>`;
@@ -254,7 +256,7 @@ function show(){const r=cur,m=missing(r,loaves);
  plan()}
 const toast=t=>{$('#toast span').textContent=t;$('#undo').hidden=!undo;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,12000)};
 const remember=()=>undo=JSON.stringify(S);
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target.matches('#dlg,#news'))e.target.close();return}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target.matches('#dlg,#news,#set'))e.target.close();return}
  const d=b.dataset,s=P().s,k=i=>Object.keys(s)[i];
  if(d.view){V.view=d.view;draw();scrollTo(0,0)}
  else if(d.fav){const a=favs(),i=a.indexOf(d.fav),dl=$('#dlg').open;i<0?a.push(d.fav):a.splice(i,1);save();if(dl)b.setAttribute('aria-pressed',i<0);list();if(!dl)$(`#recipes [data-fav="${d.fav}"]`)?.focus()}
@@ -275,6 +277,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  else if(d.del){remember();const n=k(d.del);delete s[n];draw();toast(n+' entfernt.')}
  else if('fed' in d){remember();const q=rem();q.last=q.ref=iso(day());draw();toast('Sauerteig als aufgefrischt eingetragen.')}
  else if(b.id==='clear'){remember();for(const n in s)s[n]=0;P().ex=false;draw();toast('Vorrat geleert.')}
+ else if(b.id==='setgo')$('#set').showModal();
+ else if(b.id==='sclose')$('#set').close();
  else if(b.id==='notes')news(LOG,'Versionshinweise');
  else if(b.id==='nclose')$('#news').close();
  else if(b.id==='tourgo'){$('#news').close();step=0;tour()}

@@ -1,5 +1,9 @@
 # Änderungen
 
+## 2.4.0 (28.12.2026)
+
+- Neuer Punkt "Einstellungen" unten auf der Seite. Die Auswahl hell, dunkel oder automatisch ist dorthin umgezogen.
+
 ## 2.3.0 (28.12.2026)
 
 - Rundgang durch alle Funktionen beim ersten Öffnen. Er lässt sich unten auf der Seite jederzeit neu starten.
