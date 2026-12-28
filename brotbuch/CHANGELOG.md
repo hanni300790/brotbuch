@@ -1,5 +1,9 @@
 # Änderungen
 
+## 2.6.0 (28.12.2026)
+
+- Im Rezept siehst du direkt in der Zutatenliste, was fehlt: rot markiert und mit der fehlenden Menge.
+
 ## 2.5.3 (28.12.2026)
 
 - Lange Brotnamen werden sauber getrennt und laufen nicht mehr aus dem Fenster.
