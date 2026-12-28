@@ -1,5 +1,10 @@
 # Änderungen
 
+## 2.1.2
+
+- Nüsse, Kerne und Saaten liegen als einzelne Stücke im Glas.
+- Honig ist gelb.
+
 ## 2.1.1
 
 - Mehle im Vorrat sind alphabetisch sortiert, auch selbst hinzugefügte.
