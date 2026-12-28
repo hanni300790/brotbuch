@@ -59,6 +59,32 @@ def store(s, path=STATE):
     os.replace(path + ".tmp", path)
 
 
+def clean_cfg(c):
+    """Vorgaben für den Zeitplan."""
+    hm = lambda x, e: x if isinstance(x, str) and re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", x) else e
+    whole = lambda x, lo, hi, e: x if type(x) is int and lo <= x <= hi else e
+    return {"cap": whole(c.get("cap"), 1, 4, 2), "sour": c.get("sour") is not False, "sh": whole(c.get("sh"), 1, 48, 8), "from": hm(c.get("from"), "22:00"), "to": hm(c.get("to"), "06:00")}
+
+
+def clean_run(run):
+    """Laufender Plan: Schritte mit Zeitpunkt in Millisekunden seit 1970."""
+    if run is None:
+        return None
+    ms = lambda x: type(x) in (int, float) and 1.5e12 < x < 5e12
+    st, sel = run["steps"], run["sel"]
+    if not (ms(run["id"]) and isinstance(st, list) and 0 < len(st) <= 200 and isinstance(sel, dict) and len(sel) <= 100
+            and all(re.fullmatch(r"[a-z0-9-]{1,40}", k) and v in range(1, 7) for k, v in sel.items())):
+        raise ValueError("Plan ungültig")
+    out = []
+    for x in st:
+        w = x.get("w")
+        if not (ms(x["t"]) and re.fullmatch(r"[a-z]{1,10}", x["kind"]) and all(isinstance(x[k], str) and len(x[k]) <= 400 for k in ("x", "s", "who"))
+                and (w is None or len(w) == 2 and all(ms(y) for y in w))):
+            raise ValueError("Schritt ungültig")
+        out.append({**{k: x[k] for k in ("kind", "t", "x", "s", "who")}, "d": x.get("d") is True, **({"w": w} if w else {})})
+    return {"id": run["id"], "sel": sel, "steps": out}
+
+
 def clean(d):
     num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool) and 0 <= x <= 1e7
     day = lambda x: x if isinstance(x, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", x) and date.fromisoformat(x) else ""
@@ -73,7 +99,7 @@ def clean(d):
     seen = d.get("n") or ""
     if not (isinstance(seen, str) and re.fullmatch(r"(\d{1,4}\.\d{1,4}\.\d{1,4})?", seen)):
         raise ValueError("Version ungültig")
-    return {"s": s, "f": f, "t": t, "n": seen, "r": {"on": r.get("on") is True, "day": wd, "last": day(r.get("last")), "ref": day(r.get("ref"))}}
+    return {"s": s, "f": f, "t": t, "n": seen, "c": clean_cfg(d.get("c") or {}), "run": clean_run(d.get("run")), "r": {"on": r.get("on") is True, "day": wd, "last": day(r.get("last")), "ref": day(r.get("ref"))}}
 
 
 def recipes():
@@ -122,6 +148,30 @@ def calendar(wd, at, now):
         "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""]).encode()
 
 
+def plan_calendar(run):
+    """Alle offenen Schritte des laufenden Plans als einzelne Termine mit Hinweis."""
+    esc = lambda x: re.sub(r"([\\;,])", r"\\\1", x).replace("\n", " ")
+    utc = lambda ms: datetime.fromtimestamp(ms / 1000, timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Unser Brotbuch//DE", "METHOD:PUBLISH"]
+    for i, x in enumerate(run["steps"]):
+        if x["d"]:
+            continue
+        note = ". ".join(y for y in (x["who"], x["s"]) if y)
+        out += ["BEGIN:VEVENT", f"UID:plan-{int(run['id'])}-{i}@brotbuch", f"DTSTAMP:{utc(time.time() * 1000)}", f"DTSTART:{utc(x['t'])}", "DURATION:PT15M",
+                "SUMMARY:" + esc("Brot: " + x["x"]), "DESCRIPTION:" + esc(note), "TRANSP:TRANSPARENT",
+                "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc(x["x"]), "TRIGGER:PT0S", "END:VALARM", "END:VEVENT"]
+    lines = []
+    for line in out + ["END:VCALENDAR"]:  # höchstens 75 Bytes je Zeile
+        part = ""
+        for ch in line:
+            if len((part + ch).encode()) > 73:
+                lines.append(part)
+                part = " "
+            part += ch
+        lines.append(part)
+    return ("\r\n".join(lines) + "\r\n").encode()
+
+
 class Base(BaseHTTPRequestHandler):
     timeout = 30
     editor = False  # darf das gemeinsame Rezeptbuch ändern
@@ -159,6 +209,12 @@ class Base(BaseHTTPRequestHandler):
             if not (re.fullmatch("[0-6]", wd) and re.fullmatch("([01][0-9]|2[0-3]):[0-5][0-9]", at)):
                 return self.send(400, {"error": "Ungültig"})
             return self.send(200, calendar(int(wd), at, datetime.now()), "text/calendar; charset=utf-8", {"Content-Disposition": 'inline; filename="sauerteig.ics"'})
+        if not put and path == "/api/plan.ics":
+            with LOCK:
+                run = (load()["u"].get(me, {}).get("d") or {}).get("run")
+            if not run:
+                return self.send(404, "Es läuft gerade kein Plan.".encode(), "text/plain; charset=utf-8")
+            return self.send(200, plan_calendar(run), "text/calendar; charset=utf-8", {"Content-Disposition": 'inline; filename="backplan.ics"'})
         if not put and path == "/api/changes":
             return self.send(200, CHANGES)
         if not put and path == "/api/recipes":
@@ -231,6 +287,32 @@ def due_date(r):
     return d
 
 
+def notify(text):
+    service = opt("notify_service").removeprefix("notify.")
+    urllib.request.urlopen(urllib.request.Request(
+        f"http://supervisor/core/api/services/notify/{service}", method="POST",
+        data=json.dumps({"title": "Unser Brotbuch", "message": text}).encode(),
+        headers={"Authorization": f"Bearer {os.environ['SUPERVISOR_TOKEN']}", "Content-Type": "application/json"}), timeout=20).close()
+
+
+def remind_steps(now_ms):
+    """Fällige Schritte des laufenden Plans, je Schritt und Zeitpunkt einmal."""
+    if not (opt("notify_service") and os.environ.get("SUPERVISOR_TOKEN")):
+        return
+    with LOCK:
+        s = load()
+    run = (s["u"].get("owner", {}).get("d") or {}).get("run")
+    for i, x in enumerate(run["steps"] if run else []):
+        key = f"{int(run['id'])}-{i}-{int(x['t'])}"
+        if x["d"] or not x["t"] <= now_ms < x["t"] + 30 * 60000 or key in s.get("psent", []):
+            continue
+        notify(x["x"] + (f" ({x['who']})" if x["who"] else ""))
+        with LOCK:
+            s = load()
+            s["psent"] = (s.get("psent", []) + [key])[-300:]
+            store(s)
+
+
 def remind(now):
     service, token = opt("notify_service").removeprefix("notify."), os.environ.get("SUPERVISOR_TOKEN")
     if not (service and token and now.strftime("%H:%M") >= (opt("notify_time") or "10:00")):
@@ -243,10 +325,7 @@ def remind(now):
     d = due_date(r)
     if d > now.date() or s["sent"] == d.isoformat():
         return
-    urllib.request.urlopen(urllib.request.Request(
-        f"http://supervisor/core/api/services/notify/{service}", method="POST",
-        data=json.dumps({"title": "Unser Brotbuch", "message": "Zeit, den Sauerteig aufzufrischen."}).encode(),
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"}), timeout=20).close()
+    notify("Zeit, den Sauerteig aufzufrischen.")
     with LOCK:
         s = load()
         s["sent"] = d.isoformat()
@@ -259,6 +338,10 @@ def loop():
             remind(datetime.now())
         except Exception as e:
             print("Erinnerung fehlgeschlagen:", e)
+        try:
+            remind_steps(time.time() * 1000)
+        except Exception as e:
+            print("Hinweis zum Backplan fehlgeschlagen:", e)
         time.sleep(60)
 
 
