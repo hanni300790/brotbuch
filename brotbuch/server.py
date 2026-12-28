@@ -29,6 +29,21 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
     PAGE = f.read()
 
 
+def changes(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "CHANGELOG.md")):
+    """Versionshinweise aus CHANGELOG.md, neueste zuerst."""
+    out = []
+    with open(path, encoding="utf8") as f:
+        for line in f:
+            if m := re.match(r"## (\d+\.\d+\.\d+)(?: \((.+)\))?\s*$", line):
+                out.append({"v": m[1], "date": m[2] or "", "items": []})
+            elif out and line.startswith("- "):
+                out[-1]["items"].append(line[2:].strip())
+    return out
+
+
+CHANGES = changes()
+
+
 def load():
     if not os.path.exists(STATE):  # defekte Datei soll auffallen, nicht überschrieben werden
         return {"u": {}, "sent": ""}
@@ -55,7 +70,10 @@ def clean(d):
         raise ValueError("Daten ungültig")
     if not (isinstance(t, dict) and len(t) <= 100 and all(re.fullmatch(r"[a-z0-9-]{1,40}", k) and v in range(1, 7) for k, v in t.items())):
         raise ValueError("Backtag ungültig")
-    return {"s": s, "f": f, "t": t, "r": {"on": r.get("on") is True, "day": wd, "last": day(r.get("last")), "ref": day(r.get("ref"))}}
+    seen = d.get("n") or ""
+    if not (isinstance(seen, str) and re.fullmatch(r"(\d{1,4}\.\d{1,4}\.\d{1,4})?", seen)):
+        raise ValueError("Version ungültig")
+    return {"s": s, "f": f, "t": t, "n": seen, "r": {"on": r.get("on") is True, "day": wd, "last": day(r.get("last")), "ref": day(r.get("ref"))}}
 
 
 def recipes():
@@ -141,6 +159,8 @@ class Base(BaseHTTPRequestHandler):
             if not (re.fullmatch("[0-6]", wd) and re.fullmatch("([01][0-9]|2[0-3]):[0-5][0-9]", at)):
                 return self.send(400, {"error": "Ungültig"})
             return self.send(200, calendar(int(wd), at, datetime.now()), "text/calendar; charset=utf-8", {"Content-Disposition": 'inline; filename="sauerteig.ics"'})
+        if not put and path == "/api/changes":
+            return self.send(200, CHANGES)
         if not put and path == "/api/recipes":
             with LOCK:
                 return self.send(200, recipes())

@@ -1,25 +1,31 @@
 # Änderungen
 
-## 2.2.0
+## 2.3.0 (28.12.2026)
+
+- Rundgang durch alle Funktionen beim ersten Öffnen. Er lässt sich unten auf der Seite jederzeit neu starten.
+- Nach einem Update zeigt ein Fenster einmal, was neu ist.
+- Alle Versionshinweise sind unten auf der Seite aufrufbar.
+
+## 2.2.0 (28.12.2026)
 
 - Neuer Bereich "Backtag": mehrere Brote zusammenstellen oder vorschlagen lassen, Vorrat gemeinsam prüfen, Einkaufsliste.
 
-## 2.1.2
+## 2.1.2 (28.12.2026)
 
 - Nüsse, Kerne und Saaten liegen als einzelne Stücke im Glas.
 - Honig ist gelb.
 
-## 2.1.1
+## 2.1.1 (28.12.2026)
 
 - Mehle im Vorrat sind alphabetisch sortiert, auch selbst hinzugefügte.
 - Apfelsaft und Honig haben im Glas die passende Farbe.
 
-## 2.1.0
+## 2.1.0 (28.12.2026)
 
 - Darstellung wählbar: Automatisch, Hell oder Dunkel (je Gerät gespeichert).
 - Die App beendet sich beim Stoppen sauber.
 
-## 2.0.0
+## 2.0.0 (28.12.2026)
 
 - Erste Version über GitHub.
 - Rezepte liegen jetzt im Speicher der App statt im Programm und lassen sich ohne Update ergänzen.

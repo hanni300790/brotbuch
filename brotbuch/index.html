@@ -61,6 +61,12 @@ form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:10p
 .state{border-radius:16px;padding:16px 18px;font-weight:700;font-size:19px;line-height:1.3;background:var(--sun);color:#141a3a}.state.no{background:var(--shelf);color:var(--ink)}
 .buy li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.buy button{flex:none;padding:6px 12px;font-size:15px}
 .need li span small{display:block;font-size:14px;color:var(--soft)}
+.foot{border-top:1px solid var(--line);padding-block:18px;font-size:14px;color:var(--soft)}.fb{display:flex;flex-wrap:wrap;gap:4px}.foot button{border:0;padding:8px 10px;font-size:14px;text-decoration:underline;color:var(--soft)}
+#news{width:min(620px,calc(100vw - 24px))}#news section{margin-top:22px}#news ul{list-style:disc;padding-left:1.2em;margin-top:8px}#news li{padding:3px 0}#news h3{font-size:21px}#news h3 small{font:400 14px Figtree,sans-serif;color:var(--soft);margin-left:8px}
+#tour{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:none;overflow:hidden}#tour::backdrop{background:none}
+#spot{position:fixed;border-radius:16px;box-shadow:0 0 0 200vmax #080c24b8,0 0 0 3px var(--sun);pointer-events:none}
+#tcard{position:fixed;left:16px;right:16px;max-width:460px;margin:auto;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:20px;padding:20px}
+#tcard p{margin-top:8px}#tcard .row{margin-top:16px}#tcard .fb{gap:10px}#tcard small{color:var(--soft)}
 #due{background:var(--sun);color:#141a3a;padding-block:12px}#due button{border-color:#141a3a}
 .rem{margin-top:32px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;max-width:640px;display:grid;gap:12px}
 .rem .row{justify-content:flex-start}.chk{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}.chk input{width:24px;height:24px;flex:none;accent-color:var(--link)}
@@ -97,7 +103,10 @@ ul,ol{margin:0;padding:0;list-style:none}.ing li{display:flex;justify-content:sp
 <div class="rem"><h3>Sauerteig auffrischen</h3><label class="chk"><input type="checkbox" id="ron"> Einmal pro Woche erinnern</label><div class="row" id="rset" hidden><label for="rday">Jeden</label><select id="rday"></select><button data-fed>Heute aufgefrischt</button></div><p class="soft" id="rinfo"></p><div id="cal" hidden><p>Damit dein Handy dich von selbst erinnert, leg den Termin einmal in deinem Kalender an.</p><div class="row" style="margin-top:10px"><label for="ctime">Um</label><input id="ctime" type="time" value="10:00" required style="width:130px"><a class="btn" id="ics" href="#">In den Kalender eintragen</a></div><p class="soft" style="margin-top:10px">Der Termin kommt jede Woche. Wenn du Tag oder Uhrzeit änderst, lösche den alten Termin im Kalender und trag ihn neu ein.</p></div></div>
 <form id="add"><div><label for="nname">Weitere Zutat</label><input id="nname" required maxlength="40" placeholder="z. B. Dinkelmehl 630"></div><div><label for="ngram">Gramm</label><input id="ngram" type="number" min="0" inputmode="numeric" required></div><button>Hinzufügen</button></form></div></section>
 </main>
+<footer class="band foot" hidden><div class="in row"><span id="vers"></span><div class="fb"><button id="notes">Versionshinweise</button><button id="tourgo">Rundgang starten</button></div></div></footer>
 <dialog id="dlg" aria-labelledby="dtitle"></dialog>
+<dialog id="news" aria-labelledby="ntitle"></dialog>
+<dialog id="tour" aria-labelledby="ttitle"><div id="spot"></div><div id="tcard"></div></dialog>
 <div id="toast" role="status" hidden><span></span><button id="undo">Rückgängig</button></div>
 <script>
 {
@@ -110,10 +119,10 @@ const BASE=EX.map(x=>x[0]);
 const learn=()=>{for(const [n] of R.flatMap(r=>[...r.z,...(r.ks?[[r.ks[1]]]:[])])){if(n==='Wasser'||BASE.includes(n))continue;
  const so=/sauerteig$/i.test(n),i=so?BASE.indexOf('Kochstück Dinkel 630'):/mehl|schrot/i.test(n)?BASE.indexOf('Roggensauerteig'):BASE.length;
  BASE.splice(i,0,n);EX.splice(i,0,[n]);if(so)SOUR.push(n)}};
-let S={who:0,p:[]};
+let S={who:0,p:[]},LOG=[];
 const ver=[0],sent=[''],chain=[Promise.resolve()];
-const norm=(d,i)=>{const o=d?.s||{},n={};for(const x of EX)n[x[0]]=o[x[0]]??0;return{s:{...n,...Object.fromEntries(Object.entries(o).filter(([k])=>!(k in n)))},f:d?.f||[],t:d?.t||{},r:d?.r||{on:false,day:6,last:'',ref:''}}};
-const pack=p=>JSON.stringify({s:p.s,f:p.f,r:p.r,t:p.t});
+const norm=(d,i)=>{const o=d?.s||{},n={};for(const x of EX)n[x[0]]=o[x[0]]??0;return{s:{...n,...Object.fromEntries(Object.entries(o).filter(([k])=>!(k in n)))},f:d?.f||[],t:d?.t||{},n:d?.n||'',r:d?.r||{on:false,day:6,last:'',ref:''}}};
+const pack=p=>JSON.stringify({s:p.s,f:p.f,r:p.r,t:p.t,n:p.n});
 const take=(i,x)=>{ver[i]=x.v;S.p[i]=norm(x.d,i);sent[i]=pack(S.p[i])};
 function save(){S.p.forEach((p,i)=>{if(p&&pack(p)!==sent[i])chain[i]=chain[i].then(()=>push(i))})}
 async function push(i){const d=pack(S.p[i]);if(d===sent[i])return;
@@ -121,10 +130,11 @@ async function push(i){const d=pack(S.p[i]);if(d===sent[i])return;
   if(a.status===409){undo=null;take(i,await a.json());draw();toast('Der Vorrat wurde auf einem anderen Gerät geändert. Bitte die letzte Eingabe wiederholen.');return}
   if(!a.ok)throw 0;ver[i]=(await a.json()).v;sent[i]=d}
  catch{undo=null;toast('Nicht gespeichert. Bitte Verbindung prüfen und die Seite neu laden.')}}
-async function pull(first){try{if(first){const b=await fetch('api/recipes');if(!b.ok)throw 0;R.splice(0,R.length,...await b.json());learn()}
+async function pull(first){try{if(first){const b=await fetch('api/recipes');if(!b.ok)throw 0;R.splice(0,R.length,...await b.json());learn();try{const c=await fetch('api/changes');if(c.ok)LOG=await c.json()}catch{}}
   const a=await fetch('api/state');if(!a.ok)throw 0;const j=await a.json();
-  if(!first&&(S.p.some((p,i)=>p&&pack(p)!==sent[i])||$('#dlg').open||document.activeElement?.matches('input,select')))return;
-  if(first||j.v>ver[0]){take(0,j);draw();document.querySelector('main').hidden=false}}
+  if(!first&&(S.p.some((p,i)=>p&&pack(p)!==sent[i])||document.querySelector('dialog[open]')||document.activeElement?.matches('input,select')))return;
+  if(first||j.v>ver[0]){take(0,j);draw();document.querySelector('main').hidden=document.querySelector('.foot').hidden=false}
+  if(first)hello()}
  catch{if(first)$('#sum').textContent='Das Brotbuch ist gerade nicht erreichbar. Bitte die Seite neu laden.'}}
 const P=()=>S.p[S.who],fmt=n=>Number(n).toLocaleString('de-DE');
 let cur=null,loaves=1,start='',undo=null,timer;
@@ -166,6 +176,33 @@ function list(){
 const GROUPS=['Mehle','Sauerteig und Kochstück','Weitere Zutaten'],grp=n=>/mehl|schrot/i.test(n)?0:/sauerteig$|^Kochstück/i.test(n)?1:2;
 const shelf=()=>{let last=-1;return Object.entries(P().s).map(([n,g],i)=>[n,g,i]).sort((a,b)=>grp(a[0])-grp(b[0])||(grp(a[0])?a[2]-b[2]:a[0].localeCompare(b[0],'de',{numeric:true})))
  .map(x=>{const k=grp(x[0]),h=k===last?'':GROUPS[k];last=k;return[...x,h]})};
+const vnum=v=>v.split('.').reduce((a,x)=>a*1e4+ +x,0);
+function news(l,title){$('#news').innerHTML=`<div class="row"><h2 id="ntitle">${title}</h2><button id="nclose">Schließen</button></div>${l.map(x=>`<section><h3>Version ${esc(x.v)}<small>${esc(x.date)}</small></h3><ul>${x.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`).join('')||'<p style="margin-top:16px">Gerade nicht verfügbar.</p>'}`;$('#news').showModal();$('#news').scrollTop=0}
+function hello(){if(!LOG.length)return;const v=LOG[0].v,old=P().n;$('#vers').textContent='Version '+v;if(old===v)return;P().n=v;save();
+ if(!old){step=0;tour()}else{const l=LOG.filter(x=>vnum(x.v)>vnum(old));if(l.length)news(l,'Neu im Brotbuch')}}
+const TOUR=[
+ ['r','','Willkommen im Brotbuch','Der kurze Rundgang zeigt dir in einer Minute, was du hier machen kannst. Du kannst ihn jederzeit beenden und unten auf der Seite neu starten.'],
+ ['v','#jars .jar','Dein Vorrat','Trag hier ein, was du zu Hause hast. Tippe die Menge ein oder nimm den Knopf für eine ganze Packung. Deinen Vorrat siehst nur du.'],
+ ['v','.rem','Sauerteig auffrischen','Wenn du magst, erinnert dich das Brotbuch einmal pro Woche daran. Den Tag suchst du selbst aus.'],
+ ['r','#recipes li','Das Rezeptbuch','Bei jedem Brot siehst du, ob alles da ist oder was fehlt. Tippe darauf für Zutaten, Anleitung und Zeitplan. Das Rezeptbuch ist für alle gleich.'],
+ ['r','.tools','Suchen und sortieren','Such nach einem Brot oder einer Zutat, filtere nach Hauptmehl und wähle die Reihenfolge.'],
+ ['r','#recipes .star','Favoriten','Mit dem Stern merkst du dir deine Lieblingsbrote. Über den Filter „Favoriten“ findest du sie schnell wieder.'],
+ ['b','.day>div','Backtag planen','Stell mehrere Brote für einen Tag zusammen. Das Brotbuch prüft den Vorrat für alle zusammen und schreibt dir eine Einkaufsliste.'],
+ ['b','.vor','Vorschläge','Keine Idee? Hier stehen Kombinationen, die am besten zu deinem Vorrat passen.'],
+ ['r','.look','Hell oder dunkel','Hier stellst du die Darstellung für dieses Gerät um.'],
+ ['r','.fb','Alles wiederfinden','Hier unten kannst du den Rundgang neu starten und nachlesen, was sich in jeder Version geändert hat. Viel Spaß beim Backen!']];
+let step=0;
+function tour(){const[v,sel,h,t]=TOUR[step];if(V.view!==v||V.q||V.flour||V.f!=='all'){Object.assign(V,{view:v,q:'',flour:'',f:'all'});$('#find').value='';draw()}
+ $('#tcard').innerHTML=`<small>${step+1} von ${TOUR.length}</small><h3 id="ttitle">${h}</h3><p>${t}</p><div class="row">${step===TOUR.length-1?'<span></span>':'<button id="tend">Beenden</button>'}<div class="fb">${step?'<button id="tback">Zurück</button>':''}<button class="main" id="tnext">${!step?'Los geht’s':step===TOUR.length-1?'Fertig':'Weiter'}</button></div></div>`;
+ if(!$('#tour').open)$('#tour').showModal();const e=sel&&$(sel);if(e)e.scrollIntoView({block:'center'});else scrollTo(0,0);place();$('#tnext').focus({preventScroll:true})}
+function place(){if(!$('#tour').open)return;const sel=TOUR[step][1],e=sel&&$(sel),s=$('#spot').style,c=$('#tcard').style,H=innerHeight;
+ if(!e){Object.assign(s,{left:'50%',top:'-20px',width:'0',height:'0'});Object.assign(c,{top:Math.max(16,(H-$('#tcard').offsetHeight)/2)+'px',bottom:'auto'});return}
+ const need=$('#tcard').offsetHeight+32;let r=e.getBoundingClientRect();
+ if(r.top<need&&H-r.bottom<need){scrollBy(0,r.top-24);r=e.getBoundingClientRect()}
+ const up=r.top>H-r.bottom;const top=Math.max(up?need:6,r.top-6),bot=Math.min(up?H-6:H-need+10,r.bottom+6);
+ Object.assign(s,{left:Math.max(6,r.left-6)+'px',width:Math.min(innerWidth-12,r.width+12)+'px',top:top+'px',height:Math.max(30,bot-top)+'px'});
+ Object.assign(c,up?{top:Math.max(16,top-need+16)+'px',bottom:'auto'}:{top:Math.min(H-need+16,bot+16)+'px',bottom:'auto'})}
+addEventListener('resize',place);$('#tour').addEventListener('close',()=>{V.view='r';draw();scrollTo(0,0)});
 const daySel=()=>Object.entries(P().t).flatMap(([id,k])=>{const r=R.find(x=>x.id===id);return r&&k>0?[[r,k]]:[]});
 const packs=(n,g)=>Math.ceil(g/pk(n))*pk(n),kg=g=>g>=1000?`${fmt(g/1000)} kg`:`${fmt(g)} g`;
 function suggest(){
@@ -217,7 +254,7 @@ function show(){const r=cur,m=missing(r,loaves);
  plan()}
 const toast=t=>{$('#toast span').textContent=t;$('#undo').hidden=!undo;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,12000)};
 const remember=()=>undo=JSON.stringify(S);
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===$('#dlg'))$('#dlg').close();return}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target.matches('#dlg,#news'))e.target.close();return}
  const d=b.dataset,s=P().s,k=i=>Object.keys(s)[i];
  if(d.view){V.view=d.view;draw();scrollTo(0,0)}
  else if(d.fav){const a=favs(),i=a.indexOf(d.fav),dl=$('#dlg').open;i<0?a.push(d.fav):a.splice(i,1);save();if(dl)b.setAttribute('aria-pressed',i<0);list();if(!dl)$(`#recipes [data-fav="${d.fav}"]`)?.focus()}
@@ -238,6 +275,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  else if(d.del){remember();const n=k(d.del);delete s[n];draw();toast(n+' entfernt.')}
  else if('fed' in d){remember();const q=rem();q.last=q.ref=iso(day());draw();toast('Sauerteig als aufgefrischt eingetragen.')}
  else if(b.id==='clear'){remember();for(const n in s)s[n]=0;P().ex=false;draw();toast('Vorrat geleert.')}
+ else if(b.id==='notes')news(LOG,'Versionshinweise');
+ else if(b.id==='nclose')$('#news').close();
+ else if(b.id==='tourgo'){$('#news').close();step=0;tour()}
+ else if(b.id==='tnext'){if(++step<TOUR.length)tour();else $('#tour').close()}
+ else if(b.id==='tback'){step--;tour()}
+ else if(b.id==='tend')$('#tour').close();
  else if(b.id==='close')$('#dlg').close();
  else if(b.id==='bake'){remember();for(const[n,g]of needs(cur,loaves))s[n]-=g;$('#dlg').close();draw();toast(`${cur.n} abgezogen. Guten Appetit!`)}
  else if(b.id==='undo'&&undo){S=JSON.parse(undo);undo=null;$('#toast').hidden=true;draw()}});

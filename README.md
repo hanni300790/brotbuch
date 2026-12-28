@@ -14,3 +14,13 @@ Hier liegt nur das Programm. Rezepte, Vorräte und Einstellungen werden in Home 
 ## Zugang von außen
 
 Port 8080 ist für einen Cloudflare-Tunnel gedacht und antwortet nur mit gültiger Anmeldung über Cloudflare Access. Dafür `access_team` und `access_aud` eintragen. Ohne diese Angaben bleibt er gesperrt. `email_ich` ist die Adresse der Person, die in Home Assistant den gleichen Vorrat sehen soll.
+
+## Versionen
+
+Jede Version steht mit ihren Änderungen in [`brotbuch/CHANGELOG.md`](brotbuch/CHANGELOG.md) und unter [Releases](https://github.com/hanni300790/brotbuch/releases). Dieselben Hinweise zeigt die App unter "Versionshinweise" und Home Assistant beim Update.
+
+Neue Version veröffentlichen:
+
+1. In `brotbuch/config.yaml` die `version` erhöhen (Fehlerbehebung `2.3.1`, neue Funktion `2.4.0`, größerer Umbau `3.0.0`).
+2. In `brotbuch/CHANGELOG.md` oben einen Abschnitt `## 2.4.0 (TT.MM.JJJJ)` mit den Änderungen ergänzen.
+3. Auf `main` hochladen. Tag und Release legt GitHub dann automatisch an.
