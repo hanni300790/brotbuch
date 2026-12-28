@@ -2,8 +2,9 @@
 
 ## 3.0.0 (29.12.2026)
 
-- Neuer Bereich "Zeitplan": alle Schritte vom Auffrischen des Sauerteigs über Kochstück, Mischen, Falten und Gare bis zum Backen mit und ohne Deckel.
-- Planen nach Startzeit oder nach der Uhrzeit, zu der das Brot fertig sein soll, auch für mehrere Brote zusammen: Teige gemeinsam mischen, nacheinander backen.
+- "Backtag" enthält jetzt alles an einem Ort: Brote auswählen, Vorrat prüfen, Einkaufsliste und Zeitplan. Die Vorschläge sind weg.
+- Der neue Zeitplan zeigt alle Schritte: Sauerteig auffrischen, Kochstück, Mischen, Falten, Gare und Backen mit und ohne Deckel.
+- Planen nach Startzeit oder danach, wann das Brot fertig sein soll. Mehrere Teige werden zusammen gemischt und nacheinander gebacken.
 - Laufenden Plan abhaken, verschieben und in den Kalender übernehmen.
 
 ## 2.6.0 (28.12.2026)
