@@ -17,7 +17,7 @@ h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.05;margin:0;text-
 h1{font-size:clamp(34px,6vw,52px);font-weight:800}h2{font-size:32px}h3{font-size:25px}p{margin:0}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1240px;margin:auto}
-.top{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px)}
+.top{color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px)}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:24px}
 .hero p{font-size:18px;margin-top:14px;max-width:34em}
@@ -54,8 +54,13 @@ input{height:44px;border:2px solid var(--line);border-radius:10px;background:var
 .del{font-size:14px;border:0;background:none!important;text-decoration:underline;color:var(--soft)}
 form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:10px;margin-top:28px;align-items:end;max-width:640px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--sun);color:#141a3a;font-weight:700;text-decoration:none}.btn:focus-visible{outline:3px solid var(--link);outline-offset:2px}
-.look{display:grid;gap:6px;margin-top:20px;font-weight:700}.look select{width:100%}
-#set{width:min(460px,calc(100vw - 24px))}
+#set{width:min(520px,calc(100vw - 24px))}#set h3{font-size:19px;margin:24px 0 10px}#set input{position:absolute;opacity:0;width:1px;height:1px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.modes label{text-align:center;font-weight:600;cursor:pointer}.modes i{display:block;height:92px;border-radius:14px;border:2px solid var(--line);margin-bottom:6px;overflow:hidden;background:linear-gradient(var(--h) 0 30%,#0000 0),linear-gradient(90deg,#0000 12%,var(--t) 0 62%,#0000 0) 0 48px/100% 8px no-repeat,linear-gradient(90deg,#0000 12%,var(--t) 0 80%,#0000 0) 0 66px/100% 8px no-repeat,var(--b)}
+.m-light{--b:#fff;--t:#cdd3e6;--h:var(--blue)}.m-dark{--b:#0d1330;--t:#46508a;--h:var(--blue)}.m-auto{--t:#8d95b8;--h:var(--blue);--b:linear-gradient(90deg,#fff 50%,#0d1330 0)}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,52px));gap:clamp(8px,2.4vw,16px)}.sw label{cursor:pointer}.sw i{display:block;aspect-ratio:1;border-radius:50%;background-size:cover;background-position:center;border:1px solid #8886}
+.modes input:checked+i,.sw input:checked+i{outline:3px solid var(--link);outline-offset:3px}#set input:focus-visible+i{box-shadow:0 0 0 9px var(--sun)}
+.top{background:var(--scrim,linear-gradient(#0000,#0000)),var(--pic,linear-gradient(#0000,#0000)) center/cover no-repeat,var(--blue)}
+:root[data-color]{--blue:light-dark(var(--h1),color-mix(in oklab,var(--h1) 68%,#000));--shelf:light-dark(color-mix(in oklab,var(--h1) 14%,#fff),color-mix(in oklab,var(--h1) 24%,#0c0d16));--line:light-dark(color-mix(in oklab,var(--h1) 28%,#fff),color-mix(in oklab,var(--h1) 48%,#15172a));--link:light-dark(var(--h1),color-mix(in oklab,var(--h1) 45%,#fff));--bg:light-dark(#fff,color-mix(in oklab,var(--h1) 11%,#0a0b13));--card:light-dark(#fff,color-mix(in oklab,var(--h1) 17%,#0d0e18))}
 .day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px 36px;margin-top:24px;grid-template-rows:auto 1fr}#res{grid-row:span 2}.gap{margin-top:30px}.day select{width:100%;margin-top:4px}
 .pick li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.pick b{line-height:1.2}.pick .cnt{flex:none;gap:6px}.pick+label{display:block;margin-top:16px}
 .sugg button{width:100%;text-align:start;margin-top:8px;background:var(--card);font-weight:600;line-height:1.35}.sugg small{display:block;font-size:14px;font-weight:400}
@@ -84,7 +89,7 @@ ul,ol{margin:0;padding:0;list-style:none}.ing li{display:flex;justify-content:sp
 #toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:auto;max-width:520px;background:#141a3a;color:#fff;border:2px solid var(--sun);border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 @media(max-width:640px){.day{grid-template-columns:minmax(0,1fr);grid-template-rows:none}#res{grid-row:auto}.tabs button{padding:8px 10px}.two{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}.hero p{font-size:16px}h1{font-size:32px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.q{grid-column:1/-1}.recipes [data-open]{grid-template-columns:54px minmax(0,1fr);gap:4px 12px;padding-inline:0}.recipes [data-open] svg{width:54px;grid-row:span 2}.recipes em{grid-column:2;justify-self:start;padding:2px 8px}#vr h2{display:none}#vr{padding-top:12px}.tools{margin-top:0}.hero{margin-top:14px}.top{padding-bottom:16px}.chips{gap:6px}.chips button{padding:6px 9px;font-size:14px}.jars{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.jar svg{height:84px}.jar label,.jar strong{min-height:0}.plan li{grid-template-columns:8em minmax(0,1fr)}form{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}form button{grid-column:1/-1}}
 </style>
-<script>try{const t=localStorage.getItem("brot-look");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}</script>
+<script>try{const t=localStorage.getItem("brot-look");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;const c=localStorage.getItem("brot-color");if(c)document.documentElement.dataset.color=c}catch{}</script>
 </head>
 <body>
 <header class="band top"><div class="in">
@@ -107,7 +112,7 @@ ul,ol{margin:0;padding:0;list-style:none}.ing li{display:flex;justify-content:sp
 <footer class="band foot" hidden><div class="in row"><span id="vers"></span><div class="fb"><button id="setgo">Einstellungen</button><button id="notes">Versionshinweise</button><button id="tourgo">Rundgang starten</button></div></div></footer>
 <dialog id="dlg" aria-labelledby="dtitle"></dialog>
 <dialog id="set" aria-labelledby="stitle"><div class="row"><h2 id="stitle">Einstellungen</h2><button id="sclose">Schließen</button></div>
-<label class="look" for="look">Darstellung<select id="look"><option value="">Automatisch</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label><p class="soft" style="margin-top:8px">„Automatisch“ richtet sich nach deinem Gerät. Die Auswahl gilt nur für dieses Gerät.</p></dialog>
+<div id="opts"></div></dialog>
 <dialog id="news" aria-labelledby="ntitle"></dialog>
 <dialog id="tour" aria-labelledby="ttitle"><div id="spot"></div><div id="tcard"></div></dialog>
 <div id="toast" role="status" hidden><span></span><button id="undo">Rückgängig</button></div>
@@ -154,7 +159,7 @@ const loaf=(r,i)=>`<svg viewBox="0 0 300 160" aria-hidden="true"><defs><clipPath
 const BIT={nut:[15,13,'<ellipse rx="8.5" ry="7" fill="#b98350"/><path d="M-6-3q3-3 5 0t6-1M-6 2q3 3 6 0t6 1M0-6.5V6.5" stroke="#7d5029" stroke-width="1.6" fill="none"/>'],seed:[7,6,'<ellipse rx="3.6" ry="2.5" fill="#c79a5b" stroke="#8d6632" stroke-width=".8"/>']};
 const pile=(k,h)=>{const [dx,dy,s]=BIT[k];let o='';for(let r=0,y=119;h>0&&(r===0||y>126-h);r++,y-=dy)for(let x=28+(r%2)*dx/2,i=0;x<=93;x+=dx,i++)o+=`<g transform="translate(${x} ${y+(i%3)-1}) rotate(${(r*47+i*71)%60-30})">${s}</g>`;return o};
 const jar=(n,g)=>{const bits=/nuss|nüsse|mandel|rosine/i.test(n)&&!/mehl|öl/i.test(n)?'nut':/kerne|saat|samen|hirse|flocken|körner|sesam|mohn/i.test(n)&&!/mehl|öl/i.test(n)?'seed':'';const so=SOUR.includes(n),cap=/mehl/i.test(n)?2000:500,h=so?(g?62:0):Math.min(1,g/cap)*94,col=so?'#f3e2bd':/Rog/.test(n)?'#c9a57a':/mehl/i.test(n)?'#f0dcb4':/saft/i.test(n)?(/rot|traube|kirsch|beere/i.test(n)?'#8c2450':'#f0a93b'):/honig/i.test(n)?'#ffc61a':/öl/i.test(n)?'#cfc04a':/nuss/i.test(n)?'#a9713f':/^Kochst/.test(n)?'#e2c38f':'#fff';
-return `<svg viewBox="0 0 120 130" aria-hidden="true"><rect x="30" y="4" width="60" height="16" rx="4" fill="#ffc93c"/><rect x="16" y="20" width="88" height="110" rx="14" fill="var(--glass)"/>${bits?pile(bits,h):`<path d="M20 ${126-h}h80v${Math.max(0,h-10)}q0 10-10 10H30q-10 0-10-10z" fill="${col}" ${h<10?'opacity="0"':''}/>`}<path d="M28 36v72" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><rect x="16" y="20" width="88" height="110" rx="14" fill="none" stroke="#6f86e8" stroke-width="3"/></svg>`};
+return `<svg viewBox="0 0 120 130" aria-hidden="true"><rect x="30" y="4" width="60" height="16" rx="4" fill="#ffc93c"/><rect x="16" y="20" width="88" height="110" rx="14" fill="var(--glass)"/>${bits?pile(bits,h):`<path d="M20 ${126-h}h80v${Math.max(0,h-10)}q0 10-10 10H30q-10 0-10-10z" fill="${col}" ${h<10?'opacity="0"':''}/>`}<path d="M28 36v72" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><rect x="16" y="20" width="88" height="110" rx="14" fill="none" stroke="var(--line)" stroke-width="3"/></svg>`};
 const loc=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
 const DAYS=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 $('#rday').innerHTML=[1,2,3,4,5,6,0].map(i=>`<option value="${i}">${DAYS[i]}</option>`).join('');
@@ -192,7 +197,7 @@ const TOUR=[
  ['r','#recipes .star','Favoriten','Mit dem Stern merkst du dir deine Lieblingsbrote. Über den Filter „Favoriten“ findest du sie schnell wieder.'],
  ['b','.day>div','Backtag planen','Stell mehrere Brote für einen Tag zusammen. Das Brotbuch prüft den Vorrat für alle zusammen und schreibt dir eine Einkaufsliste.'],
  ['b','.vor','Vorschläge','Keine Idee? Hier stehen Kombinationen, die am besten zu deinem Vorrat passen.'],
- ['r','.fb','Alles wiederfinden','Hier unten stellst du die Darstellung auf hell oder dunkel, startest den Rundgang neu und liest nach, was sich in jeder Version geändert hat. Viel Spaß beim Backen!']];
+ ['r','.fb','Alles wiederfinden','Hier unten wählst du Darstellung, Farbe oder Hintergrundbild, startest den Rundgang neu und liest nach, was sich in jeder Version geändert hat. Viel Spaß beim Backen!']];
 let step=0;
 function tour(){const[v,sel,h,t]=TOUR[step];if(V.view!==v||V.q||V.flour||V.f!=='all'){Object.assign(V,{view:v,q:'',flour:'',f:'all'});$('#find').value='';draw()}
  $('#tcard').innerHTML=`<small>${step+1} von ${TOUR.length}</small><h3 id="ttitle">${h}</h3><p>${t}</p><div class="row">${step===TOUR.length-1?'<span></span>':'<button id="tend">Beenden</button>'}<div class="fb">${step?'<button id="tback">Zurück</button>':''}<button class="main" id="tnext">${!step?'Los geht’s':step===TOUR.length-1?'Fertig':'Weiter'}</button></div></div>`;
@@ -205,6 +210,33 @@ function place(){if(!$('#tour').open)return;const sel=TOUR[step][1],e=sel&&$(sel
  Object.assign(s,{left:Math.max(6,r.left-6)+'px',width:Math.min(innerWidth-12,r.width+12)+'px',top:top+'px',height:Math.max(30,bot-top)+'px'});
  Object.assign(c,up?{top:Math.max(16,top-need+16)+'px',bottom:'auto'}:{top:Math.min(H-need+16,bot+16)+'px',bottom:'auto'})}
 addEventListener('resize',place);$('#tour').addEventListener('close',()=>{V.view='r';draw();scrollTo(0,0)});
+const svg=x=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice"><defs>${x[0]}</defs>${x[1]}</svg>`)}")`;
+const gr=(id,a,b,c)=>`<linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="${c?'.55':'1'}" stop-color="${b}"/>${c?`<stop offset="1" stop-color="${c}"/>`:''}</linearGradient>`;
+const P_=(d,f,o)=>`<path d="${d}" fill="${f}"${o?` opacity="${o}"`:''}/>`;
+const ears=(y,h,c,n)=>Array.from({length:n},(_,i)=>{const x=i*1200/n+(i*37)%19,t=y+(i*53)%30,b=((i*29)%22)-11;return `<path d="M${x} 500Q${x} ${t+h*.6} ${x+b} ${t+34}" stroke="${c}" stroke-width="3" fill="none"/><g fill="${c}" transform="translate(${x+b} ${t}) rotate(${b*1.4})">${[0,1,2,3].map(k=>`<ellipse cx="-5" cy="${k*11}" rx="4.5" ry="8" transform="rotate(-22 -5 ${k*11})"/><ellipse cx="5" cy="${k*11}" rx="4.5" ry="8" transform="rotate(22 5 ${k*11})"/>`).join('')}<ellipse cy="-9" rx="4" ry="8"/></g>`}).join('');
+const SCENES={
+ korn:['Kornfeld','#96600f',()=>[gr('s','#3f7fbf','#f6cf86')+gr('f','#e2a93c','#a86a14'),`<path fill="url(#s)" d="M0 0h1200v500H0z"/><circle cx="640" cy="190" r="52" fill="#fff3cf"/>${P_('M0 300Q250 230 560 285T1200 250V500H0z','#b98a3a')}<path fill="url(#f)" d="M0 345Q400 300 760 335T1200 320V500H0z"/>${ears(330,120,'#7d4c0c',46)}${ears(385,90,'#f7d072',38)}`]],
+ muehle:['Mühle','#2d6b7c',()=>[gr('s','#2f6f8f','#f3c9a0')+gr('m','#f7efe2','#c9b79d'),`<path fill="url(#s)" d="M0 0h1200v500H0z"/>${P_('M0 330Q300 250 640 320T1200 290V500H0z','#5f8f6b')}<path fill="url(#m)" d="M556 400l22-190h64l22 190z"/>${P_('M610 210h32l22 190h-54z','#a8967c','.55')}${P_('M570 212q40-58 80 0z','#7a3a2a')}<path d="M598 400v-44q12-16 24 0v44z" fill="#5a3a28"/><g transform="translate(610 206) rotate(24)">${[0,90,180,270].map(a=>`<g transform="rotate(${a})"><path d="M-3 0h6v-132h-6z" fill="#4d3324"/><path d="M3-28h26v-100H3z" fill="#fff7e8"/><path d="M3-53h26M3-78h26M3-103h26" stroke="#4d3324" stroke-width="2"/></g>`).join('')}<circle r="8" fill="#3b261a"/></g>${P_('M0 400Q380 350 700 392T1200 370V500H0z','#3c6b4c')}`]],
+ see:['Bergsee','#1f5a86',()=>[gr('s','#1d4f7c','#a9d3e6')+gr('w','#3f8fb3','#153f5e'),`<path fill="url(#s)" d="M0 0h1200v500H0z"/>${P_('M120 330L380 130l90 80 130-130 170 160 90-60 230 150z','#6d93ad')}${P_('M600 80l170 160-60-10-50 60-40-90z','#48708c')}${P_('M600 80l-62 62 34-6 22 24 24-26 38 8z','#fff')}${P_('M380 130l-48 38 34-4 18 18 40-16z','#eef6fa')}${P_('M0 330Q200 280 420 322T820 312 1200 300V360H0z','#24513f')}<path fill="url(#w)" d="M0 345h1200v155H0z"/>${P_('M440 352h330l-90 60-40-22-50 54-60-60z','#9cc3d6','.35')}<path d="M180 400h200M720 430h260M420 470h180" stroke="#cfe8f2" stroke-width="3" opacity=".5"/>`]],
+ abend:['Abendrot','#a03a48',()=>[gr('s','#4a2a6b','#e0607a','#ffc27a'),`<path fill="url(#s)" d="M0 0h1200v500H0z"/><circle cx="600" cy="300" r="70" fill="#fff0c4"/>${P_('M0 330Q220 250 520 320T1200 280V500H0z','#9c4166')}${P_('M0 390Q340 300 700 380T1200 350V500H0z','#6a2b56')}${P_('M0 450Q420 390 760 440T1200 420V500H0z','#3b1a3f')}`]],
+ nacht:['Sternennacht','#3b3f8f',()=>[gr('s','#0b1238','#3d3f86'),`<path fill="url(#s)" d="M0 0h1200v500H0z"/><g fill="#fff">${Array.from({length:70},(_,i)=>`<circle cx="${(i*197)%1200}" cy="${(i*83)%300}" r="${1+(i%3)*.8}"/>`).join('')}</g><path d="M690 90a62 62 0 1 0 50 92 52 52 0 0 1-50-92z" fill="#ffe9ae"/>${P_('M0 360L240 250 420 350 600 240 820 360 1010 270 1200 350V500H0z','#232a66')}${P_('M0 420Q380 360 720 410T1200 390V500H0z','#121738')}<path d="M520 414v-36l34-24 34 24v36z" fill="#0b0e26"/><path d="M544 384h20v18h-20z" fill="#ffc93c"/>`]],
+ wald:['Wald','#2b6248',()=>[gr('s','#5f9a94','#e4eccb'),`<path fill="url(#s)" d="M0 0h1200v500H0z"/>${[[260,'#8db59b',150,62],[320,'#4f8a6c',190,78],[390,'#245340',250,104]].map(([y,c,h,w],k)=>`<path fill="${c}" d="${Array.from({length:Math.ceil(1200/w)+2},(_,i)=>{const x=i*w-(k*31)%w,t=y-h*.55+((i*47+k*13)%5)*14;return `M${x} ${t}l${w*.36} ${h*.42}h${-w*.14}l${w*.3} ${h*.46}V500h${-w*1.04}V${t+h*.88}l${w*.3} ${-h*.46}h${-w*.14}z`}).join('')}"/>`).join('')}`]]};
+const PRIDE={pride:['Pride','#6a3fb0',['#e23b3b','#f08a2c','#f5cf3a','#2f9e5b','#3467d6','#7b3fb5']],trans:['Trans','#2f6f9c',['#5bcffa','#f5a9b8','#ffffff','#f5a9b8','#5bcffa']],lesbisch:['Lesbisch','#a5326f',['#d52d00','#ff9a56','#ffffff','#d162a4','#a30262']],bi:['Bi','#7a3c93',['#d60270','#d60270','#9b4f96','#0038a8','#0038a8']],nonbinary:['Nichtbinär','#6b4a9e',['#fcf434','#ffffff','#9c59d1','#2c2c2c']]};
+const COLORS={'':['Kornblume','#2c49c8'],violett:['Violett','#7a2bd0'],pink:['Pink','#b8257a'],orange:['Orange','#b4470f'],rot:['Rot','#b91c3c'],gruen:['Grün','#1c7a4e']};
+const setMode=t=>{const d=document.documentElement.dataset;if(t)d.theme=t;else delete d.theme};
+function setColor(k){const el=document.documentElement,st=el.style;let c='',pic='',scrim='';
+ if(SCENES[k]){c=SCENES[k][1];pic=svg(SCENES[k][2]());scrim='linear-gradient(#0a0c1ea6,#0a0c1e73)'}
+ else if(PRIDE[k]){const p=PRIDE[k][2];c=PRIDE[k][1];pic=`linear-gradient(100deg,${p.join(',')})`;scrim=`linear-gradient(90deg,${p.map((x,i)=>`${x} ${i*100/p.length}% ${(i+1)*100/p.length}%`).join(',')}) bottom/100% 8px no-repeat,linear-gradient(#0a0c1e99,#0a0c1e99)`}
+ else if(k&&COLORS[k])c=COLORS[k][1];else k='';
+ if(k)el.dataset.color=k;else delete el.dataset.color;
+ for(const[n,v]of[['--h1',c],['--pic',pic],['--scrim',scrim]])v?st.setProperty(n,v):st.removeProperty(n);
+ if($('#cname'))$('#cname').textContent=(SCENES[k]||PRIDE[k]||COLORS[k])[0]}
+function lookInit(){const d=document.documentElement.dataset,cur=d.color||'';
+ const sw=(o,bg)=>`<div class="sw">${Object.entries(o).map(([k,x])=>`<label title="${x[0]}"><input type="radio" name="color" value="${k}" aria-label="${x[0]}"><i style='background-image:${bg(x)}'></i></label>`).join('')}</div>`;
+ $('#opts').innerHTML=`<h3>Darstellung</h3><div class="modes">${[['light','Hell','light'],['dark','Dunkel','dark'],['','Automatisch','auto']].map(([v,t,c])=>`<label><input type="radio" name="mode" value="${v}"><i class="m-${c}"></i>${t}</label>`).join('')}</div>
+ <h3>Farben</h3>${sw(COLORS,x=>`linear-gradient(${x[1]},${x[1]})`)}<h3>Bilder</h3>${sw(SCENES,x=>svg(x[2]()))}<h3>Pride</h3>${sw(PRIDE,x=>`conic-gradient(${[...x[2],x[2][0]].join(',')})`)}
+ <p style="margin-top:20px">Ausgewählt: <b id="cname"></b></p><p class="soft">Gilt nur für dieses Gerät. „Automatisch“ richtet sich nach deinem Gerät.</p>`;
+ setColor(cur);const on=(n,v)=>{const e=[...document.getElementsByName(n)].find(x=>x.value===v);if(e)e.checked=true};on('mode',d.theme||'');on('color',d.color||'')}
 const daySel=()=>Object.entries(P().t).flatMap(([id,k])=>{const r=R.find(x=>x.id===id);return r&&k>0?[[r,k]]:[]});
 const packs=(n,g)=>Math.ceil(g/pk(n))*pk(n),kg=g=>g>=1000?`${fmt(g/1000)} kg`:`${fmt(g)} g`;
 function suggest(){
@@ -293,8 +325,8 @@ document.addEventListener('change',e=>{const q=e.target.dataset.q;if(q!==undefin
  if(e.target.id==='addb'&&e.target.value){P().t[e.target.value]=1;draw();$('#addb').focus()}
  if(e.target.id==='ctime')reminder();
  if(e.target.id==='st'){start=e.target.value;plan()}});
-$('#look').value=document.documentElement.dataset.theme||'';
-$('#look').addEventListener('change',e=>{const t=e.target.value,d=document.documentElement.dataset;if(t)d.theme=t;else delete d.theme;try{t?localStorage.setItem('brot-look',t):localStorage.removeItem('brot-look')}catch{}});
+lookInit();
+$('#opts').addEventListener('change',e=>{const {name,value}=e.target,k=name==='mode'?'brot-look':'brot-color';if(name==='mode')setMode(value);else setColor(value);try{value?localStorage.setItem(k,value):localStorage.removeItem(k)}catch{}});
 $('#find').addEventListener('input',e=>{V.q=e.target.value;V.max=20;list()});
 for(const k of ['flour','sort'])$('#'+k).addEventListener('change',e=>{V[k]=e.target.value;V.max=20;list()});
 $('#add').addEventListener('submit',e=>{e.preventDefault();const n=$('#nname').value.trim();if(!n)return;const s=P().s,f=Object.keys(s).find(x=>x.toLowerCase()===n.toLowerCase())||n;s[f]=SOUR.includes(f)?1:(s[f]||0)+Math.max(0,Math.round(+$('#ngram').value||0));e.target.reset();draw()});

@@ -1,5 +1,10 @@
 # Änderungen
 
+## 2.5.0 (28.12.2026)
+
+- Einstellungen: sechs Farben, sechs gezeichnete Hintergrundbilder und fünf Pride-Designs zur Auswahl.
+- Hell, Dunkel und Automatisch haben jetzt eine kleine Vorschau.
+
 ## 2.4.0 (28.12.2026)
 
 - Neuer Punkt "Einstellungen" unten auf der Seite. Die Auswahl hell, dunkel oder automatisch ist dorthin umgezogen.
