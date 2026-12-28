@@ -1,5 +1,9 @@
 # Änderungen
 
+## 2.1.1
+
+- Mehle im Vorrat sind alphabetisch sortiert, auch selbst hinzugefügte.
+
 ## 2.1.0
 
 - Darstellung wählbar: Automatisch, Hell oder Dunkel (je Gerät gespeichert).
