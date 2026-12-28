@@ -82,7 +82,12 @@ def clean_run(run):
                 and (w is None or len(w) == 2 and all(ms(y) for y in w))):
             raise ValueError("Schritt ungültig")
         out.append({**{k: x[k] for k in ("kind", "t", "x", "s", "who")}, "d": x.get("d") is True, **({"w": w} if w else {})})
-    return {"id": run["id"], "sel": sel, "steps": out}
+    tm = run.get("tm")
+    if tm is not None:
+        if not (type(tm["i"]) is int and 0 <= tm["i"] < len(out) and ms(tm["from"]) and ms(tm["to"])):
+            raise ValueError("Timer ungültig")
+        tm = {k: tm[k] for k in ("i", "from", "to")}
+    return {"id": run["id"], "sel": sel, "steps": out, "tm": tm}
 
 
 def clean(d):
@@ -342,7 +347,7 @@ def loop():
             remind_steps(time.time() * 1000)
         except Exception as e:
             print("Hinweis zum Backplan fehlgeschlagen:", e)
-        time.sleep(60)
+        time.sleep(10)  # kurz, damit der Hinweis zum Backtimer pünktlich kommt
 
 
 if __name__ == "__main__":

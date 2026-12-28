@@ -82,7 +82,8 @@ form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:10p
 .tl li{display:grid;grid-template-columns:3.4em 40px minmax(0,1fr) auto;gap:12px;padding:0 0 18px;position:relative}.tl li:not(.dayh):not(:last-child)::before{content:"";position:absolute;left:calc(3.4em + 31px);top:44px;bottom:2px;width:2px;background:var(--line)}.tl .dayh{display:block;padding:22px 0 12px}.tl .dayh::before{display:none}.tl h4{margin:0;font:700 20px Gabarito,Figtree,sans-serif}
 .tl time{font-weight:700;padding-top:7px}.ic{width:40px;height:40px;padding:8px;border-radius:50%;background:var(--shelf);fill:none;stroke:var(--link);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tl div{padding-top:7px}.tl div b,.nb b{display:block;line-height:1.3}.tl div span,.nb span{display:block;font-size:15px;color:var(--soft);line-height:1.4}.tl div .wh,.nb .wh{color:var(--ink);font-weight:600}
 .tl em{font-style:normal;font-size:14px;font-weight:700;color:var(--bad)}.tl .past time,.tl .past b{color:var(--bad)}.tl input{width:28px;height:28px;margin-top:6px;accent-color:var(--link)}.tl .ok{opacity:.55}.tl .ok b{text-decoration:line-through}.tl .cur .ic{background:var(--sun);stroke:#141a3a}
-.next{border:2px solid var(--line);background:var(--card);border-radius:20px;padding:20px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px}.next small,.nt,.next .main{grid-column:1/-1}.next small{font-weight:700;color:var(--soft)}.nt{font:800 32px/1.1 Gabarito,Figtree,sans-serif;margin-bottom:10px}.nt::first-letter{text-transform:uppercase}.next .main{margin-top:14px;min-height:52px}.next.late{border-color:var(--sun)}.next.late small{color:var(--bad)}.ask{margin-top:14px;padding:16px;border-radius:16px;background:var(--shelf)}.ask .fb{margin-top:10px;gap:8px}
+.next{border:2px solid var(--line);background:var(--card);border-radius:20px;padding:20px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px}.next small,.nt,.next .main{grid-column:1/-1}.next small{font-weight:700;color:var(--soft)}.nt{font:800 32px/1.1 Gabarito,Figtree,sans-serif;margin-bottom:10px}.nt::first-letter{text-transform:uppercase}.next .main{margin-top:14px;min-height:52px}.next.late{border-color:var(--sun)}.next.late small{color:var(--bad)}.timer{margin-bottom:16px;border-color:var(--link)}.timer .cd{grid-column:1/-1;font:800 clamp(60px,19vw,84px)/1 Gabarito,Figtree,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.tb{grid-column:1/-1;height:10px;border-radius:5px;background:var(--shelf);overflow:hidden;margin:8px 0 14px}.tb i{display:block;height:100%;width:0;background:var(--sun)}.timer.late{background:var(--sun);color:#141a3a;border-color:var(--sun)}.timer.late *{color:#141a3a!important}.timer.late .main{background:#141a3a;color:#fff!important;border-color:#141a3a}.timer.late .tbtn button{border-color:#141a3a}.tbtn{grid-column:1/-1;margin-top:10px;gap:8px}#nextt [data-cd]{font-variant-numeric:tabular-nums}
+.ask{margin-top:14px;padding:16px;border-radius:16px;background:var(--shelf)}.ask .fb{margin-top:10px;gap:8px}
 #due{background:var(--sun);color:#141a3a;padding-block:12px}#due button{border-color:#141a3a}
 .rem{margin-top:32px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;max-width:640px;display:grid;gap:12px}
 .rem .row{justify-content:flex-start}.chk{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}.chk input{width:24px;height:24px;flex:none;accent-color:var(--link)}
@@ -330,17 +331,42 @@ function planDraw(){const run=!!P().run;$('#dayp').hidden=run;if(run){$('#res').
  <div class="bars">${p.bat.map(b=>`<div><small>${(b.k>1?b.k+' × ':'')+b.r.n}</small><div>${seg(b.r.rest,'b1',`Ruhe ${b.r.rest} Std.`)}${seg(b.r.proof+b.more/60,'b2',`Gare ${dur(b.r.proof*60+b.more)}`)}${seg(1,'b3',`${b.r.lid+b.r.open[0]} Min.`)}</div></div>`).join('')}</div>
  <ul class="tl">${list2(p.steps,s=>`<li class="${s.t<Date.now()-5*MIN?'past':night(new Date(s.t))?'dark':''}"><time>${HM(new Date(s.t))}</time>${icon(s.kind)}<div>${body(s,s.who.join(', '))}${night(new Date(s.t))?'<em>In der Nacht</em>':''}</div></li>`)}</ul>
  <button class="main gap" id="prun">Diesen Plan starten</button><p class="soft" style="margin-top:14px">Schon gebacken, ganz ohne Plan?</p><button id="bakeday" style="margin-top:6px" ${lackAll(sel).length?'disabled':''}>Zutaten vom Vorrat abziehen</button>`}</div></div>`}
-function runView(el){const run=P().run,st=run.steps,i=st.findIndex(s=>!s.d),nx=st[i],late=nx&&nx.t<Date.now()-10*MIN;
- el.innerHTML=`<div class="zg"><div>${nx?`<div class="next ${late?'late':''}"><small>${late?'Jetzt fällig':'Als Nächstes'}</small><p class="nt">${WHEN(new Date(nx.t))}</p>${icon(nx.kind)}<div class="nb">${body(nx,nx.who)}</div><button class="main" data-tick="${i}">Erledigt</button></div>
+/* Backtimer: läuft immer bis zum nächsten Schritt "Deckel ab" oder "herausholen". */
+let snd=null,lock=null,rang='';
+const left=()=>{const t=P().run?.tm;return t?t.to-Date.now():null},clock=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const after=i=>P().run.steps.findIndex((x,k)=>k>i&&!x.d&&(x.kind==='lid'||x.kind==='done'));
+const mins=i=>{const st=P().run.steps,k=after(i);return k<0?0:Math.round((st[k].t-st[i].t)/MIN)};
+const label=i=>{const s=P().run.steps[i],m=mins(i);return s.kind==='oven'&&m?`Ist im Ofen: ${m} Min. starten`:s.kind==='lid'&&m?`Deckel ist ab: ${m} Min. starten`:s.kind==='done'?'Brot ist draußen':'Erledigt'};
+function wake(on){try{if(on&&!lock)navigator.wakeLock?.request('screen').then(l=>{lock=l;l.addEventListener('release',()=>lock=null)}).catch(()=>{});if(!on&&lock){lock.release();lock=null}}catch{}}
+function beep(){if(!snd||snd.state!=='running')return;const t=snd.currentTime;[0,.22,.44].forEach(d=>{const o=snd.createOscillator(),g=snd.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.5,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.18);o.connect(g).connect(snd.destination);o.start(t+d);o.stop(t+d+.2)})}
+function audio(){try{snd??=new(window.AudioContext||window.webkitAudioContext)();if(snd.state!=='running')snd.resume()}catch{}}
+function step2(i){const st=P().run.steps,s=st[i];if(s.kind!=='oven'&&s.kind!=='lid'){if(s.kind==='done')P().run.tm=null;tick(i,true);return}
+ audio();
+ const now=Date.now(),k=after(i),diff=now-s.t;remember();s.d=true;V.ask=0;for(const x of st)if(!x.d){x.t+=diff;if(x.w)x.w=x.w.map(y=>y+diff)}
+ P().run.tm=k<0?null:{i:k,from:now,to:st[k].t};draw();if(k>=0)toast(`Timer läuft: ${Math.round((st[k].t-now)/MIN)} Min.`)}
+function moveTimer(ms){const r=P().run,d=Math.max(ms,Date.now()-r.tm.to);for(const x of r.steps)if(!x.d){x.t+=d;if(x.w)x.w=x.w.map(y=>y+d)}r.tm.to+=d;draw()}
+let quiet='';
+function ticker(){if(!S.p.length)return;const t=P().run?.tm,ms=left();wake(!!t&&!document.hidden);if(!t){document.title='Unser Brotbuch';return}
+ const done=ms<=0,key=P().run.id+'-'+t.to;for(const e of document.querySelectorAll('[data-cd]'))e.textContent=done?'00:00':clock(ms);
+ const b=$('#tbar');if(b)b.style.width=Math.min(100,100*(Date.now()-t.from)/Math.max(1,t.to-t.from))+'%';
+ document.title=(done?'Zeit ist um!':clock(ms))+' Unser Brotbuch';
+ if(done&&rang!==key){rang=key;if(!document.querySelector('dialog[open]'))draw()}
+ if(done&&quiet!==key&&ms>-120000)beep()}
+setInterval(ticker,1000);
+function timerCard(){const r=P().run,t=r.tm;if(!t)return'';const s=r.steps[t.i],done=left()<=0,key=r.id+'-'+t.to;
+ return `<div class="next timer ${done?'late':''}"><small>${done?'Zeit ist um!':s.kind==='lid'?'Backt mit Deckel':r.steps.some((x,k)=>k<t.i&&x.kind==='lid'&&x.d&&x.who===s.who)?'Backt ohne Deckel':'Backt'}</small><p class="cd" data-cd role="timer">${clock(left())}</p><div class="tb"><i id="tbar"></i></div>${icon(s.kind)}<div class="nb"><span>${done?'Jetzt':'Danach um '+HM(new Date(t.to))}</span>${body(s,s.who)}</div>
+ <button class="main" data-step="${t.i}">${label(t.i)}</button><div class="fb tbtn"><button data-tadd="-1">− 1 Min.</button><button data-tadd="1">+ 1 Min.</button>${done&&quiet!==key?'<button id="tquiet">Ton aus</button>':''}${window.BROT_DEMO&&!done?'<button data-tadd="skip">Nur Vorschau: vorspulen</button>':''}</div></div>`}
+function runView(el){const run=P().run,st=run.steps,tm=run.tm,i=st.findIndex((s,k)=>!s.d&&k!==tm?.i&&(!tm||s.t<tm.to)),nx=st[i],late=nx&&nx.t<Date.now()-10*MIN;
+ el.innerHTML=`<div class="zg"><div>${timerCard()}${nx?`<div class="next ${late?'late':''}"><small>${late?'Jetzt fällig':'Als Nächstes'}</small><p class="nt">${WHEN(new Date(nx.t))}</p>${icon(nx.kind)}<div class="nb">${body(nx,nx.who)}</div><button class="${tm?'':'main'}" data-step="${i}">${label(i)}</button></div>`:''}${nx||tm?`
  ${V.ask?`<div class="ask"><p>Du bist ${dur(Math.abs(V.ask))} ${V.ask>0?'später':'früher'} dran als geplant. Alle weiteren Schritte verschieben?</p><div class="fb"><button class="main" data-shift="${V.ask}">Ja, verschieben</button><button id="noask">Nein</button></div></div>`:''}
- <p class="lb">Alles Weitere verschieben</p><div class="fb"><button data-shift="-15">15 Min. früher</button><button data-shift="15">15 Min. später</button></div>
+ ${tm?'':`<p class="lb">Alles Weitere verschieben</p><div class="fb"><button data-shift="-15">15 Min. früher</button><button data-shift="15">15 Min. später</button></div>`}
  ${location.pathname.includes('hassio_ingress')?'':'<p class="lb">Erinnerungen</p><a class="btn alt" id="pics" href="api/plan.ics">Alle Schritte in den Kalender</a>'}`
  :`<p class="state">Alles geschafft. Guten Appetit!</p><button class="main gap" id="bakeday" ${lackAll(daySel(run.sel)).length||!daySel(run.sel).length?'disabled':''}>Brote vom Vorrat abziehen</button>`}
  <details class="det"><summary>Zutaten zum Abwiegen</summary>${daySel(run.sel).map(([r,k])=>`<p class="lb"><b>${k>1?k+' × ':''}${r.n}</b></p><ul class="ing">${r.ks?`<li><span>Mehlkochstück</span><b>${fmt(r.ks[2]*k)} g</b></li>`:''}${r.z.map(([n,g,x])=>`<li><span>${n}${x?` (${x})`:''}</span><b>${fmt(g*k)} g</b></li>`).join('')}</ul>`).join('')}</details>
  <button class="lnk" id="pstop" style="margin-top:18px">Plan beenden</button></div>
- <ul class="tl run">${list2(st,(s,k)=>`<li class="${s.d?'ok':k===i?'cur':''}"><time>${HM(new Date(s.t))}</time>${icon(s.kind)}<div>${body(s,s.who)}</div><input type="checkbox" data-done="${k}" ${s.d?'checked':''} aria-label="${esc(s.x)} erledigt"></li>`)}</ul></div>`}
-function nextBar(){const run=P().run,nx=run?.steps.find(s=>!s.d);$('#nextb').hidden=!nx||V.view==='b';if(nx)$('#nextt').textContent=`${nx.t<Date.now()-10*MIN?'Jetzt fällig':'Als Nächstes'}, ${WHEN(new Date(nx.t))}: ${nx.x}`}
-function tick(k,on){const s=P().run.steps[k];s.d=on;V.ask=0;if(on&&['mix','form','oven'].includes(s.kind)){const m=Math.round((Date.now()-s.t)/MIN/5)*5;if(Math.abs(m)>=15&&Math.abs(m)<=720&&P().run.steps.some(x=>!x.d))V.ask=m}draw()}
+ <ul class="tl run">${list2(st,(s,k)=>`<li class="${s.d?'ok':k===(tm?tm.i:i)?'cur':''}"><time>${HM(new Date(s.t))}</time>${icon(s.kind)}<div>${body(s,s.who)}</div><input type="checkbox" data-done="${k}" ${s.d?'checked':''} aria-label="${esc(s.x)} erledigt"></li>`)}</ul></div>`}
+function nextBar(){const run=P().run,nx=run?.steps.find(s=>!s.d);$('#nextb').hidden=!nx||V.view==='b';if(run?.tm&&nx){const s=run.steps[run.tm.i];$('#nextt').innerHTML=`<span data-cd>${clock(left())}</span> ${left()>0?'bis:':'Zeit ist um:'} ${esc(s.x)}`;return}if(nx)$('#nextt').textContent=`${nx.t<Date.now()-10*MIN?'Jetzt fällig':'Als Nächstes'}, ${WHEN(new Date(nx.t))}: ${nx.x}`}
+function tick(k,on){const s=P().run.steps[k];s.d=on;if(on&&P().run.tm?.i===k)P().run.tm=null;V.ask=0;if(on&&['mix','form'].includes(s.kind)){const m=Math.round((Date.now()-s.t)/MIN/5)*5;if(Math.abs(m)>=15&&Math.abs(m)<=720&&P().run.steps.some(x=>!x.d))V.ask=m}draw()}
 function show(){const r=cur,m=missing(r,loaves);
  const kc=cook(r,loaves);
  const st=r.steps||[...(r.ks?[kc?`Kochstück: ${KM*kc} g ${r.ks[1]} und ${KSALZ*kc} g Salz klümpchenfrei in ${KW*kc} g Wasser rühren. Unter Rühren aufkochen, bis es dick wie Pudding ist. In eine Schüssel füllen, Folie direkt auf die Oberfläche legen und 2–24 Stunden bei Raumtemperatur ganz auskühlen lassen.`:'Das fertige Kochstück aus dem Vorrat nehmen, Gefrorenes vorher auftauen.']:[]),`Alle Zutaten abwiegen und ${r.hand} gleichmäßig vermischen.`,`Abgedeckt ${r.rest} Stunden bei 18–20 °C ruhen lassen. Dabei ${r.fold.map(x=>`nach ${x[0]}–${x[1]} Stunden`).join(' und noch einmal ')} dehnen und falten.`,r.form,'Mit der glatten Seite nach oben in einen bemehlten Gärkorb oder eine Schüssel mit bemehltem Tuch legen.',`Abgedeckt ${r.proof} ${r.proof===1?'Stunde':'Stunden'} bei Raumtemperatur reifen lassen.`,'Ofen samt Gusseisentopf auf 250 °C vorheizen.',`Teigling in den heißen Topf stürzen, auf 230 °C herunterschalten und ${r.lid} Minuten mit Deckel backen. Dann ohne Deckel weitere ${r.open[0]}${r.open[1]>r.open[0]?'–'+r.open[1]:''} Minuten backen.`,'Auf einem Gitterrost auskühlen lassen.'];
@@ -352,6 +378,7 @@ function show(){const r=cur,m=missing(r,loaves);
  <div style="margin-top:22px"><p class="${m.length?'miss':'soft'}">${m.length?'Es fehlen: '+m.map(esc).join(', '):'„Gebacken“ zieht die Zutaten vom Vorrat ab. Der Sauerteig bleibt stehen, weil du ihn ja auffrischst.'}</p><button class="main" id="bake" style="margin-top:10px" ${m.length?'disabled':''}>Gebacken, vom Vorrat abziehen</button> <button id="today" style="margin-top:10px">Für den Backtag vormerken</button></div>`;}
 const toast=t=>{$('#toast span').textContent=t;$('#undo').hidden=!undo;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,12000)};
 const remember=()=>undo=JSON.stringify(S);
+document.addEventListener('click',()=>{if(S.p.length&&P().run?.tm)audio()},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target.matches('#dlg,#news,#set'))e.target.close();return}
  const d=b.dataset,s=P().s,k=i=>Object.keys(s)[i];
  if(d.view){V.view=d.view;V.ask=0;draw();scrollTo(0,0)}
@@ -371,8 +398,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  else if(d.at){V.at=d.at;V.fix=true;planView();$('#pat').focus({preventScroll:true})}
  else if(b.id==='prun'){const p=build(daySel(),V.mode,+new Date(V.at));remember();P().run={id:Date.now(),sel:{...P().t},steps:p.steps.map(x=>({kind:x.kind,t:x.t,x:x.x,s:x.s,who:x.who.join(', '),...(x.w?{w:x.w}:{}),d:false}))};draw();scrollTo(0,0);toast('Plan gestartet.')}
  else if(b.id==='pstop'){remember();P().run=null;V.fix=false;V.ask=0;draw();toast('Plan beendet.')}
- else if(d.tick)tick(+d.tick,true);
- else if(d.shift){for(const x of P().run.steps)if(!x.d){x.t+=+d.shift*MIN;if(x.w)x.w=x.w.map(y=>y+ +d.shift*MIN)}V.ask=0;draw();undo=null;toast('Alle offenen Schritte verschoben.')}
+ else if(d.step)step2(+d.step);
+ else if(d.tadd)moveTimer(d.tadd==='skip'?-(left()-4000):+d.tadd*MIN);
+ else if(b.id==='tquiet'){quiet=P().run.id+'-'+P().run.tm.to;draw()}
+ else if(d.shift){if(P().run.tm){P().run.tm.to+=+d.shift*MIN}for(const x of P().run.steps)if(!x.d){x.t+=+d.shift*MIN;if(x.w)x.w=x.w.map(y=>y+ +d.shift*MIN)}V.ask=0;draw();undo=null;toast('Alle offenen Schritte verschoben.')}
  else if(b.id==='noask'){V.ask=0;draw()}
  else if(b.id==='today'){const t=P().t;t[cur.id]=Math.min(6,(t[cur.id]||0)+loaves);V.view='b';$('#dlg').close();draw();scrollTo(0,0)}
  else if(d.cook){const n=k(d.cook),m=KS[n];if((s[m]||0)<KM||(s.Salz||0)<KSALZ){undo=null;toast(`Dafür brauchst du ${KM} g ${m} und ${KSALZ} g Salz.`);return}remember();s[m]-=KM;s.Salz-=KSALZ;s[n]=(s[n]||0)+KG;draw();toast(`${KG} g dazu, ${KM} g ${m} und ${KSALZ} g Salz abgezogen.`)}
