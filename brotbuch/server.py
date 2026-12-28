@@ -90,6 +90,21 @@ def clean_run(run):
     return {"id": run["id"], "sel": sel, "steps": out, "tm": tm}
 
 
+def clean_history(h):
+    """Gebackene Brote, neueste zuerst: Zeitpunkt, Brote, Sterne, Notiz."""
+    if not (isinstance(h, list) and len(h) <= 500):
+        raise ValueError("Historie ungültig")
+    out = []
+    for x in h:
+        sel, note = x["sel"], x.get("no") or ""
+        if not (type(x["t"]) in (int, float) and 1.5e12 < x["t"] < 5e12 and isinstance(sel, dict) and 0 < len(sel) <= 100
+                and all(re.fullmatch(r"[a-z0-9-]{1,40}", k) and v in range(1, 7) for k, v in sel.items())
+                and x.get("st", 0) in range(6) and isinstance(note, str) and len(note) <= 500):
+            raise ValueError("Eintrag ungültig")
+        out.append({"t": x["t"], "sel": sel, "st": x.get("st", 0), "no": note})
+    return out
+
+
 def clean(d):
     num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool) and 0 <= x <= 1e7
     day = lambda x: x if isinstance(x, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", x) and date.fromisoformat(x) else ""
@@ -104,7 +119,7 @@ def clean(d):
     seen = d.get("n") or ""
     if not (isinstance(seen, str) and re.fullmatch(r"(\d{1,4}\.\d{1,4}\.\d{1,4})?", seen)):
         raise ValueError("Version ungültig")
-    return {"s": s, "f": f, "t": t, "n": seen, "c": clean_cfg(d.get("c") or {}), "run": clean_run(d.get("run")), "r": {"on": r.get("on") is True, "day": wd, "last": day(r.get("last")), "ref": day(r.get("ref"))}}
+    return {"s": s, "f": f, "t": t, "n": seen, "c": clean_cfg(d.get("c") or {}), "run": clean_run(d.get("run")), "h": clean_history(d.get("h") or []), "r": {"on": r.get("on") is True, "day": wd, "last": day(r.get("last")), "ref": day(r.get("ref"))}}
 
 
 def recipes():
@@ -231,7 +246,7 @@ class Base(BaseHTTPRequestHandler):
             return self.send(400, {"error": "Ungültig"})
         try:
             n = int(self.headers.get("Content-Length", 0))
-            if not 0 < n <= (200_000 if path == "/api/me" else 3_000_000):
+            if not 0 < n <= (900_000 if path == "/api/me" else 3_000_000):
                 raise ValueError
             q = json.loads(self.rfile.read(n))
             if path == "/api/recipes":
