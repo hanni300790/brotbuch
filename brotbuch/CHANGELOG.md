@@ -1,5 +1,9 @@
 # Änderungen
 
+## 2.5.3 (28.12.2026)
+
+- Lange Brotnamen werden sauber getrennt und laufen nicht mehr aus dem Fenster.
+
 ## 2.5.2 (28.12.2026)
 
 - Mit einem Hintergrundbild wird das große Brot oben ausgeblendet, damit das Motiv frei zu sehen ist.
