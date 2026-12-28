@@ -1,12 +1,13 @@
 # Änderungen
 
-## 3.0.0 (29.12.2026)
+## 3.0.0 (28.12.2026)
 
 - "Backtag" enthält jetzt alles an einem Ort: Brote auswählen, Vorrat prüfen, Einkaufsliste und Zeitplan. Die Vorschläge sind weg.
 - Der neue Zeitplan zeigt alle Schritte: Sauerteig auffrischen, Kochstück, Mischen, Falten, Gare und Backen mit und ohne Deckel.
 - Planen nach Startzeit oder danach, wann das Brot fertig sein soll. Mehrere Teige werden zusammen gemischt und nacheinander gebacken.
 - Backtimer mit Countdown und Ton: ein Tipp, wenn das Brot im Ofen ist, und noch einer, wenn der Deckel ab ist.
 - Historie unten auf der Seite: was du wann gebacken hast, mit Sternen und Notiz.
+- Rundgang an die neuen Funktionen angepasst.
 - Laufenden Plan abhaken, verschieben und in den Kalender übernehmen.
 
 ## 2.6.0 (28.12.2026)

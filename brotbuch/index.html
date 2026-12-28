@@ -209,28 +209,31 @@ function hist(){const h=P().h,n=h.reduce((a,x)=>a+sumk(x.sel),0),dn=new Set(h.ma
  <div class="rate" role="group" aria-label="Bewertung">${[1,2,3,4,5].map(v=>`<button data-rate="${i}" data-v="${v}" aria-pressed="${v<=x.st}" aria-label="${v} ${v===1?'Stern':'Sterne'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></button>`).join('')}</div>
  <label for="hn${i}">Notiz</label><textarea id="hn${i}" data-note="${i}" rows="2" maxlength="500" placeholder="Wie ist es geworden?">${esc(x.no)}</textarea>
  <div class="fb">${live?`<button data-again="${i}">Nochmal backen</button>`:''}<button class="lnk" data-hdel="${i}">Entfernen</button></div></li>`}).join('')}</ul>`}
-function news(l,title){$('#news').innerHTML=`<div class="row"><h2 id="ntitle" tabindex="-1" autofocus>${title}</h2><button id="nclose">Schließen</button></div>${l.map(x=>`<section><h3>Version ${esc(x.v)}<small>${esc(x.date)}</small></h3><ul>${x.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`).join('')||'<p style="margin-top:16px">Gerade nicht verfügbar.</p>'}`;$('#news').showModal();$('#news').scrollTop=0}
+function news(l,title,offer){$('#news').innerHTML=`<div class="row"><h2 id="ntitle" tabindex="-1" autofocus>${title}</h2><button id="nclose">Schließen</button></div>${l.map(x=>`<section><h3>Version ${esc(x.v)}<small>${esc(x.date)}</small></h3><ul>${x.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`).join('')||'<p style="margin-top:16px">Gerade nicht verfügbar.</p>'}${offer?'<button class="main" id="ntour" style="margin-top:22px">Rundgang ansehen</button>':''}`;$('#news').showModal();$('#news').scrollTop=0}
 function hello(){if(!LOG.length)return;const v=LOG[0].v,old=P().n;$('#vers').textContent='Version '+v;if(old===v)return;P().n=v;save();
- if(!old){step=0;tour()}else{const l=LOG.filter(x=>vnum(x.v)>vnum(old));if(l.length)news(l,'Neu im Brotbuch')}}
+ if(!old){step=0;tour()}else{const l=LOG.filter(x=>vnum(x.v)>vnum(old));if(l.length)news(l,'Neu im Brotbuch',true)}}
 const TOUR=[
- ['r','','Willkommen im Brotbuch','Der kurze Rundgang zeigt dir in einer Minute, was du hier machen kannst. Du kannst ihn jederzeit beenden und unten auf der Seite neu starten.'],
+ ['r','','Willkommen im Brotbuch','Der kurze Rundgang zeigt dir, was du hier machen kannst. Du kannst ihn jederzeit beenden und unten auf der Seite neu starten.'],
  ['v','#jars .jar','Dein Vorrat','Trag hier ein, was du zu Hause hast. Tippe die Menge ein oder nimm den Knopf für eine ganze Packung. Deinen Vorrat siehst nur du.'],
  ['v','.rem','Sauerteig auffrischen','Wenn du magst, erinnert dich das Brotbuch einmal pro Woche daran. Den Tag suchst du selbst aus.'],
  ['r','#recipes li','Das Rezeptbuch','Bei jedem Brot siehst du, ob alles da ist oder was fehlt. Tippe darauf für Zutaten, Anleitung und Zeitplan. Das Rezeptbuch ist für alle gleich.'],
  ['r','.tools','Suchen und sortieren','Such nach einem Brot oder einer Zutat, filtere nach Hauptmehl und wähle die Reihenfolge.'],
  ['r','#recipes .star','Favoriten','Mit dem Stern merkst du dir deine Lieblingsbrote. Über den Filter „Favoriten“ findest du sie schnell wieder.'],
- ['b','.day>div','Backtag','Stell mehrere Brote für einen Tag zusammen. Das Brotbuch prüft den Vorrat für alle zusammen und schreibt dir bei Bedarf eine Einkaufsliste.'],
- ['b','#zpl','Zeitplan','Sag, wann du anfangen willst oder wann das Brot fertig sein soll. Du siehst alle Schritte vom Sauerteig bis zum Backen und hakst sie nacheinander ab.'],
- ['r','.fb','Alles wiederfinden','Hier unten findest du die Historie deiner Backtage. Außerdem wählst du Darstellung, Farbe oder Hintergrundbild, startest den Rundgang neu und liest nach, was sich in jeder Version geändert hat. Viel Spaß beim Backen!']];
+ ['b','#dayp>div','Backtag','Hier planst du alles an einem Ort. Wähl ein oder mehrere Brote aus. Das Brotbuch prüft den Vorrat für alle zusammen und schreibt dir bei Bedarf eine Einkaufsliste.'],
+ ['b','#zpl','Zeitplan','Sag, wann du den Teig ansetzen willst oder wann das Brot fertig sein soll. Du bekommst alle Schritte mit Uhrzeit, vom Auffrischen des Sauerteigs über das Falten bis zum Backen.'],
+ ['b','','Beim Backen','Startest du den Plan, steht der nächste Schritt immer groß oben und du hakst ihn ab. Ist das Brot im Ofen, läuft ein Timer, erst mit Deckel, dann ohne. Lass das Brotbuch dabei geöffnet, sonst hörst du den Ton nicht.'],
+ ['r','#histgo','Historie','Hier steht, was du wann gebacken hast. Du kannst Sterne vergeben, eine Notiz schreiben und die gleichen Brote noch einmal einplanen.'],
+ ['r','.foot .fb','Alles wiederfinden','Hier unten wählst du außerdem Farbe oder Hintergrundbild, liest nach, was sich in jeder Version geändert hat, und startest den Rundgang neu. Viel Spaß beim Backen!']];
 let step=0;
+const seen=q=>{const e=q&&$(q);return e&&e.offsetParent?e:null};
 function tour(){const[v,sel,h,t]=TOUR[step];if(V.view!==v||V.q||V.flour||V.f!=='all'){Object.assign(V,{view:v,q:'',flour:'',f:'all'});$('#find').value='';draw()}
  $('#tcard').innerHTML=`<small>${step+1} von ${TOUR.length}</small><h3 id="ttitle">${h}</h3><p>${t}</p><div class="row">${step===TOUR.length-1?'<span></span>':'<button id="tend">Beenden</button>'}<div class="fb">${step?'<button id="tback">Zurück</button>':''}<button class="main" id="tnext">${!step?'Los geht’s':step===TOUR.length-1?'Fertig':'Weiter'}</button></div></div>`;
- if(!$('#tour').open)$('#tour').showModal();const e=sel&&$(sel);if(e)e.scrollIntoView({block:'center'});else scrollTo(0,0);place();$('#tnext').focus({preventScroll:true})}
-function place(){if(!$('#tour').open)return;const sel=TOUR[step][1],e=sel&&$(sel),s=$('#spot').style,c=$('#tcard').style,H=innerHeight;
+ if(!$('#tour').open)$('#tour').showModal();const e=seen(sel);if(e)e.scrollIntoView({block:e.offsetHeight>innerHeight*.55?'start':'center'});else scrollTo(0,0);place();$('#tnext').focus({preventScroll:true})}
+function place(){if(!$('#tour').open)return;const e=seen(TOUR[step][1]),s=$('#spot').style,c=$('#tcard').style,H=innerHeight;
  if(!e){Object.assign(s,{left:'50%',top:'-20px',width:'0',height:'0'});Object.assign(c,{top:Math.max(16,(H-$('#tcard').offsetHeight)/2)+'px',bottom:'auto'});return}
  const need=$('#tcard').offsetHeight+32;let r=e.getBoundingClientRect();
  if(r.top<need&&H-r.bottom<need){scrollBy(0,r.top-24);r=e.getBoundingClientRect()}
- const up=r.top>H-r.bottom;const top=Math.max(up?need:6,r.top-6),bot=Math.min(up?H-6:H-need+10,r.bottom+6);
+ const up=r.top>=need&&r.top>H-r.bottom;const top=Math.max(up?need:6,r.top-6),bot=Math.min(up?H-6:H-need+10,r.bottom+6);
  Object.assign(s,{left:Math.max(6,r.left-6)+'px',width:Math.min(innerWidth-12,r.width+12)+'px',top:top+'px',height:Math.max(30,bot-top)+'px'});
  Object.assign(c,up?{top:Math.max(16,top-need+16)+'px',bottom:'auto'}:{top:Math.min(H-need+16,bot+16)+'px',bottom:'auto'})}
 addEventListener('resize',place);$('#tour').addEventListener('close',()=>{V.view='r';draw();scrollTo(0,0)});
@@ -430,7 +433,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  else if(b.id==='sclose')$('#set').close();
  else if(b.id==='notes')news(LOG,'Versionshinweise');
  else if(b.id==='nclose')$('#news').close();
- else if(b.id==='tourgo'){$('#news').close();step=0;tour()}
+ else if(b.id==='tourgo'||b.id==='ntour'){$('#news').close();step=0;tour()}
  else if(b.id==='tnext'){if(++step<TOUR.length)tour();else $('#tour').close()}
  else if(b.id==='tback'){step--;tour()}
  else if(b.id==='tend')$('#tour').close();

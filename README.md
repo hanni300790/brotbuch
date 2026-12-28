@@ -1,6 +1,6 @@
 # Brotbuch
 
-App für Home Assistant: Vorrat erfassen, sehen, welche Brote sich damit backen lassen, und mit Zeitplan backen.
+App für Home Assistant: Vorrat erfassen, sehen, welche Brote sich damit backen lassen, und mit Zeitplan und Backtimer backen.
 Jede Person hat ihren eigenen Vorrat, das Rezeptbuch ist gemeinsam.
 
 ## Installieren
