@@ -1,5 +1,9 @@
 # Änderungen
 
+## 2.5.1 (28.12.2026)
+
+- Hintergrundbilder drehen sich jetzt alle ums Brot: Holzofen, Brotregal und Backtisch sind neu, Bergsee, Abendrot, Sternennacht und Wald sind weg.
+
 ## 2.5.0 (28.12.2026)
 
 - Einstellungen: sechs Farben, sechs gezeichnete Hintergrundbilder und fünf Pride-Designs zur Auswahl.
