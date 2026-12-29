@@ -1,5 +1,9 @@
 # Änderungen
 
+## 3.0.1 (29.12.2026)
+
+- Der Bildschirm bleibt jetzt an, solange ein Rezept offen ist oder du bei laufendem Plan im "Backtag" bist. Nach 30 Minuten ohne Berührung darf er sich wieder sperren. Beim Backtimer bleibt er wie bisher durchgehend an.
+
 ## 3.0.0 (28.12.2026)
 
 - "Backtag" enthält jetzt alles an einem Ort: Brote auswählen, Vorrat prüfen, Einkaufsliste und Zeitplan. Die Vorschläge sind weg.

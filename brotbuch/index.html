@@ -361,8 +361,10 @@ function step2(i){const st=P().run.steps,s=st[i];if(s.kind!=='oven'&&s.kind!=='l
  const now=Date.now(),k=after(i),diff=now-s.t;remember();s.d=true;V.ask=0;for(const x of st)if(!x.d){x.t+=diff;if(x.w)x.w=x.w.map(y=>y+diff)}
  P().run.tm=k<0?null:{i:k,from:now,to:st[k].t};draw();if(k>=0)toast(`Timer läuft: ${Math.round((st[k].t-now)/MIN)} Min.`)}
 function moveTimer(ms){const r=P().run,d=Math.max(ms,Date.now()-r.tm.to);for(const x of r.steps)if(!x.d){x.t+=d;if(x.w)x.w=x.w.map(y=>y+d)}r.tm.to+=d;draw()}
-let quiet='';
-function ticker(){if(!S.p.length)return;const t=P().run?.tm,ms=left();wake(!!t&&!document.hidden);if(!t){document.title='Unser Brotbuch';return}
+/* Bildschirm bleibt an: beim Backtimer immer, beim Rezept und laufenden Plan bis 30 Min. nach der letzten Berührung. */
+let quiet='',touch=Date.now();
+for(const e of['pointerdown','touchmove','wheel','keydown'])addEventListener(e,()=>touch=Date.now(),{passive:true,capture:true});
+function ticker(){if(!S.p.length)return;const t=P().run?.tm,ms=left();wake(!document.hidden&&(!!t||(Date.now()-touch<30*MIN&&($('#dlg').open||V.view==='b'&&!!P().run))));if(!t){document.title='Unser Brotbuch';return}
  const done=ms<=0,key=P().run.id+'-'+t.to;for(const e of document.querySelectorAll('[data-cd]'))e.textContent=done?'00:00':clock(ms);
  const b=$('#tbar');if(b)b.style.width=Math.min(100,100*(Date.now()-t.from)/Math.max(1,t.to-t.from))+'%';
  document.title=(done?'Zeit ist um!':clock(ms))+' Unser Brotbuch';
