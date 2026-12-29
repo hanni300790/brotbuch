@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0}[hidden]{display:none!important}</style>
+<style>body{margin:0}[hidden]{display:none!important}.dough{padding-bottom:14px}.twice{background:var(--sun);color:#141a3a;border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:15px}.twice b{margin-right:6px}.per{display:block;font-size:14px;color:var(--soft);font-weight:400}
+#work{margin-top:6px}#work #mach{position:static;opacity:1;width:24px;height:24px;appearance:auto;pointer-events:auto}.mm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 8px;max-width:360px}.mm select{width:100%;display:block}
+.knead{grid-column:1/-1;border-radius:16px;background:var(--shelf);padding:16px;margin:10px 0;display:grid;gap:8px}.knead small{font-weight:700;color:var(--soft)}.knead .cd{font-size:56px;margin:4px 0}.knead.late{background:var(--sun);color:#141a3a}.knead.late small,.knead.late .cd{color:#141a3a}.knead.late .main{background:#141a3a;color:#fff}.knead .wh{font-weight:700}
+.lv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lv li{border:2px solid var(--line);border-radius:12px;padding:8px 12px;opacity:.6}.lv li b{display:block}.lv .cur{opacity:1;border-color:currentColor}.lv .ok b::after{content:" ✓"}
+.pwho{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:14px}.pwho button[aria-pressed=true]{background:var(--sun);color:#141a3a}.pform{display:grid;gap:10px;margin-top:16px}.pform input,.pform textarea{width:100%}.pform textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px}#pvf{position:absolute;width:1px;height:1px;opacity:0}.pform .cam{justify-self:start;cursor:pointer}#pvf:focus-visible{outline:none}.pform:has(#pvf:focus-visible) .cam{outline:3px solid var(--link);outline-offset:2px}
+.pics{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.pics img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}.pics button{width:100%;padding:6px 4px;font-size:14px;margin-top:4px}.pics .zoom{padding:0;border:0;background:none;margin:0}.big{display:block;width:100%;border-radius:12px;margin-top:14px}
+.props{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px}.props>li{border:2px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}.props em{font-style:normal;font-size:14px;font-weight:700;border-radius:8px;padding:3px 9px;background:var(--shelf)}.props em.ja{background:var(--sun);color:#141a3a}
+</style>
 <title>Unser Brotbuch</title>
 <meta name="claude:search" content="Brotback-App mit Vorratsregal und Rezeptbuch. Man trägt Mehle, Sauerteig und andere Zutaten mit Menge ein und sieht, welche Brote sofort gehen und was fehlt. Mit Zeitplan je Rezept, wahlweise wöchentlicher Erinnerung ans Auffrischen des Sauerteigs und Abbuchen nach dem Backen. Durchsuchbare, filterbare Rezeptliste mit Favoriten, eigener Bereich für den Vorrat. Kornblumenblau mit gezeichneten Brotlaiben und Vorratsgläsern.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -31,7 +38,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .who [aria-pressed=true]{background:#fff;color:#141a3a}
 input{height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px;font-size:16px;width:100%}
 .tabs{display:flex;gap:6px;margin-top:18px;border-bottom:2px solid #ffffff55}.tabs button{border:0;border-radius:0;border-bottom:4px solid transparent;margin-bottom:-2px;font-size:18px;padding:8px 14px}.tabs [aria-current]{border-color:var(--sun)}
-.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:18px}.tools select{width:100%}.tools label{font-size:14px;color:var(--soft)}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:18px}.tools select{width:100%}.tools label{font-size:14px;color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{padding:6px 14px}.chips [aria-pressed=true]{background:var(--link);border-color:var(--link);color:var(--bg)}
 .recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));column-gap:32px;margin-top:14px}
 .recipes li{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:2px}
@@ -100,7 +107,7 @@ ul,ol{margin:0;padding:0;list-style:none}.ing li{display:flex;justify-content:sp
 .plan{margin-top:12px}.plan li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.plan time{font-weight:700}
 .cnt{display:flex;align-items:center;gap:10px}.cnt button{width:44px;padding:0}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:auto;max-width:520px;background:#141a3a;color:#fff;border:2px solid var(--sun);border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-@media(max-width:380px){.tabs{gap:0}.tabs button{font-size:16px!important;padding:8px 7px!important}}@media(max-width:720px){.zg{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){dialog h2{font-size:28px}.day{grid-template-columns:minmax(0,1fr);}.tabs button{padding:8px 10px}.two{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}.hero p{font-size:16px}h1{font-size:32px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.q{grid-column:1/-1}.recipes [data-open]{grid-template-columns:54px minmax(0,1fr);gap:4px 12px;padding-inline:0}.recipes [data-open] svg{width:54px;grid-row:span 2}.recipes em{grid-column:2;justify-self:start;padding:2px 8px}#vr h2{display:none}#vr{padding-top:12px}.tools{margin-top:0}.hero{margin-top:14px}.top{padding-bottom:16px}.chips{gap:6px}.chips button{padding:6px 9px;font-size:14px}.jars{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.jar svg{height:84px}.jar label,.jar strong{min-height:0}.plan li{grid-template-columns:8em minmax(0,1fr)}form{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}form button{grid-column:1/-1}}
+@media(max-width:380px){.tabs{gap:0}.tabs button{font-size:16px!important;padding:8px 7px!important}}@media(max-width:720px){.zg{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){dialog h2{font-size:28px}.day{grid-template-columns:minmax(0,1fr);}.tabs button{padding:8px 10px}.two{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}.hero p{font-size:16px}h1{font-size:32px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.q,.srt{grid-column:1/-1}.recipes [data-open]{grid-template-columns:60px minmax(0,1fr);gap:4px 12px;padding-inline:0}.recipes [data-open] svg{width:60px;grid-row:span 2}.recipes em{grid-column:2;justify-self:start;padding:2px 8px}#vr h2{display:none}#vr{padding-top:12px}.tools{margin-top:0}.hero{margin-top:14px}.top{padding-bottom:16px}.chips{gap:6px}.chips button{padding:6px 9px;font-size:14px}.jars{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.jar svg{height:84px}.jar label,.jar strong{min-height:0}.plan li{grid-template-columns:8em minmax(0,1fr)}form{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}form button{grid-column:1/-1}}
 </style>
 <script>try{const t=localStorage.getItem("brot-look");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;const c=localStorage.getItem("brot-color");if(c)document.documentElement.dataset.color=c}catch{}</script>
 </head>
@@ -114,7 +121,7 @@ ul,ol{margin:0;padding:0;list-style:none}.ing li{display:flex;justify-content:sp
 <div id="nextb" class="band" role="status" hidden><div class="in row"><strong id="nextt"></strong><button data-view="b">Ansehen</button></div></div>
 <main hidden>
 <section class="band" id="vr"><div class="in"><h2>Rezepte</h2>
-<div class="tools"><div class="q"><label for="find">Suchen</label><input id="find" type="search" placeholder="Brot oder Zutat"></div><div><label for="flour">Hauptmehl</label><select id="flour"></select></div><div><label for="sort">Sortieren</label><select id="sort"><option value="m">Was da ist zuerst</option><option value="n">Name A–Z</option><option value="t">Kürzeste Zeit</option></select></div></div>
+<div class="tools"><div class="q"><label for="find">Suchen</label><input id="find" type="search" placeholder="Brot oder Zutat"></div><div><label for="flour">Hauptmehl</label><select id="flour"></select></div><div><label for="form">Backform</label><select id="form"><option value="">Alle</option><option value="Topf">Rund, im Topf</option><option value="Kastenform">Kastenform</option></select></div><div class="srt"><label for="sort">Sortieren</label><select id="sort"><option value="m">Was da ist zuerst</option><option value="n">Name A–Z</option><option value="t">Kürzeste Zeit</option></select></div></div>
 <div class="chips" id="chips" role="group" aria-label="Nach Vorrat filtern"></div><ul class="recipes" id="recipes"></ul><button id="more" hidden></button></div></section>
 <section class="band" id="vb"><div class="in"><h2>Backtag</h2><div id="zp"></div>
 <div class="day" id="dayp"><div><h3>Meine Brote</h3><ul class="pick" id="pick"></ul><label for="addb">Brot hinzufügen</label><select id="addb"></select><div id="res" aria-live="polite"></div></div><div id="zpl"></div></div></div></section>
@@ -122,10 +129,12 @@ ul,ol{margin:0;padding:0;list-style:none}.ing li{display:flex;justify-content:sp
 <div class="rem"><h3>Sauerteig auffrischen</h3><label class="chk"><input type="checkbox" id="ron"> Einmal pro Woche erinnern</label><div class="row" id="rset" hidden><label for="rday">Jeden</label><select id="rday"></select><button data-fed>Heute aufgefrischt</button></div><p class="soft" id="rinfo"></p><div id="cal" hidden><p>Damit dein Handy dich von selbst erinnert, leg den Termin einmal in deinem Kalender an.</p><div class="row" style="margin-top:10px"><label for="ctime">Um</label><input id="ctime" type="time" value="10:00" required style="width:130px"><a class="btn" id="ics" href="#">In den Kalender eintragen</a></div><p class="soft" style="margin-top:10px">Der Termin kommt jede Woche. Wenn du Tag oder Uhrzeit änderst, lösche den alten Termin im Kalender und trag ihn neu ein.</p></div></div>
 <form id="add"><div><label for="nname">Weitere Zutat</label><input id="nname" required maxlength="40" placeholder="z. B. Dinkelmehl 630"></div><div><label for="ngram">Gramm</label><input id="ngram" type="number" min="0" inputmode="numeric" required></div><button>Hinzufügen</button></form></div></section>
 </main>
-<footer class="band foot" hidden><div class="in row"><span id="vers"></span><div class="fb"><button id="histgo">Historie</button><button id="setgo">Einstellungen</button><button id="notes">Versionshinweise</button><button id="tourgo">Rundgang starten</button></div></div></footer>
+<footer class="band foot" hidden><div class="in row"><span id="vers"></span><div class="fb"><button id="propgo">Rezept vorschlagen</button><button id="histgo">Historie</button><button id="setgo">Einstellungen</button><button id="notes">Versionshinweise</button><button id="tourgo">Rundgang starten</button></div></div></footer>
 <dialog id="dlg" aria-labelledby="dtitle"></dialog>
 <dialog id="hist" aria-labelledby="htitle"></dialog>
+<dialog id="prop" aria-labelledby="pvt"></dialog>
 <dialog id="set" aria-labelledby="stitle"><div class="row"><h2 id="stitle" tabindex="-1" autofocus>Einstellungen</h2><button id="sclose">Schließen</button></div>
+<div id="work"><h3>Arbeitsweise</h3><label class="chk"><input type="checkbox" id="mach"> Ich arbeite mit Küchenmaschine</label><div id="mrow" hidden><div class="mm"><label>Stufe 1<select id="m1"><option value="5">5 Min.</option><option value="6">6 Min.</option></select></label><label>Stufe 2<select id="m2"><option value="1">1 Min.</option><option value="2">2 Min.</option></select></label></div><p class="soft">Beim Schritt „Teig mischen“ erscheint dann ein Knet-Timer.</p></div></div>
 <div id="opts"></div></dialog>
 <dialog id="news" aria-labelledby="ntitle"></dialog>
 <dialog id="tour" aria-labelledby="ttitle"><div id="spot"></div><div id="tcard"></div></dialog>
@@ -143,7 +152,7 @@ const learn=()=>{for(const [n] of R.flatMap(r=>[...r.z,...(r.ks?[[r.ks[1]]]:[])]
  BASE.splice(i,0,n);EX.splice(i,0,[n]);if(so)SOUR.push(n)}};
 let S={who:0,p:[]},LOG=[];
 const ver=[0],sent=[''],chain=[Promise.resolve()];
-const norm=(d,i)=>{const o=d?.s||{},n={};for(const x of EX)n[x[0]]=o[x[0]]??0;return{s:{...n,...Object.fromEntries(Object.entries(o).filter(([k])=>!(k in n)))},f:d?.f||[],t:d?.t||{},n:d?.n||'',run:d?.run||null,h:d?.h||[],c:{cap:1,sour:true,sh:24,night:false,from:'22:00',to:'06:00',...d?.c},r:d?.r||{on:false,day:6,last:'',ref:''}}};
+const norm=(d,i)=>{const o=d?.s||{},n={};for(const x of EX)n[x[0]]=o[x[0]]??0;return{s:{...n,...Object.fromEntries(Object.entries(o).filter(([k])=>!(k in n)))},f:d?.f||[],t:d?.t||{},n:d?.n||'',run:d?.run||null,h:d?.h||[],c:{mach:false,m1:6,m2:2,cap:1,sour:true,sh:24,night:false,from:'22:00',to:'06:00',...d?.c},r:d?.r||{on:false,day:6,last:'',ref:''}}};
 const pack=p=>JSON.stringify({s:p.s,f:p.f,r:p.r,t:p.t,n:p.n,c:p.c,run:p.run,h:p.h});
 const take=(i,x)=>{ver[i]=x.v;S.p[i]=norm(x.d,i);sent[i]=pack(S.p[i])};
 function save(){S.p.forEach((p,i)=>{if(p&&pack(p)!==sent[i])chain[i]=chain[i].then(()=>push(i))})}
@@ -156,7 +165,7 @@ async function pull(first){try{if(first){const b=await fetch('api/recipes');if(!
   const a=await fetch('api/state');if(!a.ok)throw 0;const j=await a.json();
   if(!first&&(S.p.some((p,i)=>p&&pack(p)!==sent[i])||document.querySelector('dialog[open]')||document.activeElement?.matches('input,select')))return;
   if(first||j.v>ver[0]){take(0,j);draw();document.querySelector('main').hidden=document.querySelector('.foot').hidden=false}
-  if(first)hello()}
+  if(first){hello();pload()}}
  catch{if(first)$('#sum').textContent='Das Brotbuch ist gerade nicht erreichbar. Bitte die Seite neu laden.'}}
 const P=()=>S.p[S.who],fmt=n=>Number(n).toLocaleString('de-DE');
 let cur=null,loaves=1,undo=null,timer;
@@ -169,7 +178,10 @@ const lackAll=sel=>[...needsAll(sel).flatMap(([n,g])=>{const h=P().s[n]||0;retur
 const sourName=n=>ALT[n]?'Dinkel- oder Weizensauerteig':n;
 const needs=(r,k=1)=>needsAll([[r,k]]),missing=(r,k=1)=>lackAll([[r,k]]).map(([n,g])=>g?`${fmt(g)} g ${n}`:sourName(n));
 const pk=n=>/mehl|saft/i.test(n)?1000:/milch/i.test(n)?500:100;
-const loaf=(r,i)=>`<svg viewBox="0 0 300 160" aria-hidden="true"><defs><clipPath id="c${i}"><path d="M22 138C6 62 78 16 150 16s144 46 128 122q-3 10-16 10H38q-13 0-16-10z"/></clipPath></defs><ellipse cx="156" cy="148" rx="138" ry="9" fill="#0b1240" opacity=".25"/><g clip-path="url(#c${i})"><path fill="${r.c[0]}" d="M0 0h300v160H0z"/><path fill="${r.c[1]}" d="M300 20C290 100 200 132 0 126v40h300z"/><g fill="none" stroke-linecap="round"><g stroke="#f7dfb2" stroke-width="13"><path d="M84 92Q92 56 122 34M136 98q8-40 38-68M190 98q6-32 30-54"/></g><g stroke="${r.c[1]}" stroke-width="4"><path d="M92 94q8-34 36-56M144 100q8-38 36-64M198 100q6-30 28-50"/></g></g>${r.nut?'<g fill="#e9bd83"><circle cx="58" cy="100" r="8"/><circle cx="112" cy="122" r="9"/><circle cx="176" cy="126" r="7"/><circle cx="242" cy="108" r="9"/></g>':'<g fill="#fff" opacity=".6"><circle cx="54" cy="86" r="3"/><circle cx="70" cy="70" r="2"/><circle cx="110" cy="66" r="2.5"/><circle cx="160" cy="80" r="3"/><circle cx="240" cy="78" r="3"/><circle cx="66" cy="108" r="2"/></g>'}</g></svg>`;
+const isKasten=r=>!r.lid,art=r=>isKasten(r)?'Kastenform':'Topf';
+/* Topfbrot als runder Laib, Kastenbrot im selben Stil: gerade Wände, oben leicht aufgegangen. */
+const loaf=(r,i)=>isKasten(r)?`<svg viewBox="0 0 300 160" aria-hidden="true"><defs><clipPath id="c${i}"><path d="M28 72C14 66 14 42 34 36Q150 14 266 36C286 42 286 66 272 72L270 136Q269 148 256 148H44Q31 148 30 136z"/></clipPath></defs><ellipse cx="154" cy="149" rx="132" ry="8" fill="#0b1240" opacity=".25"/><g clip-path="url(#c${i})"><path fill="${r.c[0]}" d="M0 0h300v160H0z"/><path fill="${r.c[1]}" d="M300 54C286 108 196 132 0 126v40h300z"/><g fill="none" stroke-linecap="round"><g stroke="#f7dfb2" stroke-width="13"><path d="M74 90Q80 58 104 40M136 92Q142 58 168 38M200 90Q206 60 228 43"/></g><g stroke="${r.c[1]}" stroke-width="4"><path d="M82 92Q88 64 110 48M144 94Q150 64 174 46M208 92Q214 66 234 51"/></g></g>${r.nut?'<g fill="#e9bd83"><circle cx="52" cy="104" r="8"/><circle cx="112" cy="122" r="9"/><circle cx="178" cy="122" r="7"/><circle cx="246" cy="104" r="9"/></g>':'<g fill="#fff" opacity=".6"><circle cx="48" cy="84" r="3"/><circle cx="62" cy="62" r="2"/><circle cx="118" cy="64" r="2.5"/><circle cx="122" cy="104" r="2"/><circle cx="184" cy="70" r="3"/><circle cx="250" cy="76" r="3"/><circle cx="60" cy="110" r="2"/></g>'}</g></svg>`
+:`<svg viewBox="0 0 300 160" aria-hidden="true"><defs><clipPath id="c${i}"><path d="M22 138C6 62 78 16 150 16s144 46 128 122q-3 10-16 10H38q-13 0-16-10z"/></clipPath></defs><ellipse cx="156" cy="148" rx="138" ry="9" fill="#0b1240" opacity=".25"/><g clip-path="url(#c${i})"><path fill="${r.c[0]}" d="M0 0h300v160H0z"/><path fill="${r.c[1]}" d="M300 20C290 100 200 132 0 126v40h300z"/><g fill="none" stroke-linecap="round"><g stroke="#f7dfb2" stroke-width="13"><path d="M84 92Q92 56 122 34M136 98q8-40 38-68M190 98q6-32 30-54"/></g><g stroke="${r.c[1]}" stroke-width="4"><path d="M92 94q8-34 36-56M144 100q8-38 36-64M198 100q6-30 28-50"/></g></g>${r.nut?'<g fill="#e9bd83"><circle cx="58" cy="100" r="8"/><circle cx="112" cy="122" r="9"/><circle cx="176" cy="126" r="7"/><circle cx="242" cy="108" r="9"/></g>':'<g fill="#fff" opacity=".6"><circle cx="54" cy="86" r="3"/><circle cx="70" cy="70" r="2"/><circle cx="110" cy="66" r="2.5"/><circle cx="160" cy="80" r="3"/><circle cx="240" cy="78" r="3"/><circle cx="66" cy="108" r="2"/></g>'}</g></svg>`;
 const BIT={nut:[15,13,'<ellipse rx="8.5" ry="7" fill="#b98350"/><path d="M-6-3q3-3 5 0t6-1M-6 2q3 3 6 0t6 1M0-6.5V6.5" stroke="#7d5029" stroke-width="1.6" fill="none"/>'],seed:[7,6,'<ellipse rx="3.6" ry="2.5" fill="#c79a5b" stroke="#8d6632" stroke-width=".8"/>']};
 const pile=(k,h)=>{const [dx,dy,s]=BIT[k];let o='';for(let r=0,y=119;h>0&&(r===0||y>126-h);r++,y-=dy)for(let x=28+(r%2)*dx/2,i=0;x<=93;x+=dx,i++)o+=`<g transform="translate(${x} ${y+(i%3)-1}) rotate(${(r*47+i*71)%60-30})">${s}</g>`;return o};
 const jar=(n,g)=>{const bits=/nuss|nüsse|mandel|rosine/i.test(n)&&!/mehl|öl/i.test(n)?'nut':/kerne|saat|samen|hirse|flocken|körner|sesam|mohn/i.test(n)&&!/mehl|öl/i.test(n)?'seed':'';const so=SOUR.includes(n),cap=/mehl/i.test(n)?2000:500,h=so?(g?62:0):Math.min(1,g/cap)*94,col=so?'#f3e2bd':/Rog/.test(n)?'#c9a57a':/mehl/i.test(n)?'#f0dcb4':/saft/i.test(n)?(/rot|traube|kirsch|beere/i.test(n)?'#8c2450':'#f0a93b'):/honig/i.test(n)?'#ffc61a':/öl/i.test(n)?'#cfc04a':/nuss/i.test(n)?'#a9713f':/^Kochst/.test(n)?'#e2c38f':'#fff';
@@ -183,17 +195,17 @@ const long=d=>d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'
 function reminder(){const q=rem(),n=q.on?nextDue(q):null,due=!!n&&iso(n)<=iso(day());
  $('#ron').checked=q.on;$('#rset').hidden=!q.on;$('#rday').value=q.day;$('#cal').hidden=!q.on||location.pathname.includes('hassio_ingress');$('#ics').href=`api/sauerteig.ics?day=${q.day}&time=${$('#ctime').value||'10:00'}`;$('#due').hidden=!due;
  $('#rinfo').textContent=(q.on?(due?'Jetzt fällig. ':`Nächste Erinnerung: ${long(n)}. `):'')+(q.last?`Zuletzt aufgefrischt: ${long(new Date(q.last+'T12:00'))}.`:'')}
-const V={mode:'start',at:'',fix:false,ask:0,view:'r',q:'',flour:'',sort:'m',f:'all',max:20};
+const V={mode:'start',at:'',fix:false,ask:0,view:'r',q:'',flour:'',form:'',sort:'m',f:'all',max:20};
 const main=r=>{const t={};for(const[n,g]of r.z)if(/mehl/i.test(n)){const k=(n.match(/^(Roggen|Weizen|Dinkel|Emmer|Einkorn|Hafer)/)||['Andere'])[0];t[k]=(t[k]||0)+g}return Object.entries(t).sort((a,b)=>b[1]-a[1])[0]?.[0]||'Andere'};
 const favs=()=>P().f??=[],isF=id=>favs().includes(id);
 const star=r=>`<button class="star" data-fav="${r.id}" aria-pressed="${isF(r.id)}" aria-label="${esc(r.n)} als Favorit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></button>`;
 const hrs=r=>r.rest+r.proof+(cook(r)?2:0);
 function list(){
- const q=V.q.trim().toLowerCase(),base=R.map(r=>({r,m:missing(r)})).filter(({r})=>(!V.flour||main(r)===V.flour)&&(!q||[r.n,...r.z.flatMap(z=>[z[0],ALT[z[0]]||'']),...(r.ks?[r.ks[0],r.ks[1],'Salz']:[])].some(t=>t.toLowerCase().includes(q))));
+ const q=V.q.trim().toLowerCase(),base=R.map(r=>({r,m:missing(r)})).filter(({r})=>(!V.flour||main(r)===V.flour)&&(!V.form||art(r)===V.form)&&(!q||[r.n,...r.z.flatMap(z=>[z[0],ALT[z[0]]||'']),...(r.ks?[r.ks[0],r.ks[1],'Salz']:[])].some(t=>t.toLowerCase().includes(q))));
  const F={all:['Alle',()=>true],ok:['Alles da',x=>!x.m.length],few:['Nur 1–2 fehlen',x=>x.m.length>0&&x.m.length<3],fav:['Favoriten',x=>isF(x.r.id)]};
  $('#chips').innerHTML=Object.entries(F).map(([k,[t,fn]])=>`<button data-f="${k}" aria-pressed="${k===V.f}">${t} (${base.filter(fn).length})</button>`).join('');
  const nm=(a,b)=>a.r.n.localeCompare(b.r.n,'de'),l=base.filter(F[V.f][1]).sort(V.sort==='n'?nm:V.sort==='t'?(a,b)=>hrs(a.r)-hrs(b.r)||nm(a,b):(a,b)=>a.m.length-b.m.length||isF(b.r.id)-isF(a.r.id)||nm(a,b));
- $('#recipes').innerHTML=l.slice(0,V.max).map(({r,m})=>`<li><button data-open="${r.id}">${loaf(r,r.id)}<span><b>${hy(esc(r.n))}</b><span class="soft">${r.rest+r.proof} Std. Ruhe${cook(r)?' + 2 Std. Kochstück':''}, ${r.lid+r.open[0]}${r.open[1]>r.open[0]?'–'+(r.lid+r.open[1]):''} Min. backen</span>${m.length?`<span class="miss">${m.map(esc).join(', ')}</span>`:''}</span><em class="${m.length?'':'da'}">${m.length?m.length+(m.length===1?' fehlt':' fehlen'):'Alles da'}</em></button>${star(r)}</li>`).join('')||`<li class="empty">${V.f==='fav'&&!favs().length?'Noch keine Favoriten. Tippe bei einem Brot auf den Stern.':'Kein Rezept passt dazu.'}</li>`;
+ $('#recipes').innerHTML=l.slice(0,V.max).map(({r,m})=>`<li><button data-open="${r.id}">${loaf(r,r.id)}<span><b>${hy(esc(r.n))}</b><span class="soft"><strong>${art(r)}</strong> · ${fmt(r.rest+r.proof)} Std. Ruhe${cook(r)?' + 2 Std. Kochstück':''}, ${r.lid+r.open[0]}${r.open[1]>r.open[0]?'–'+(r.lid+r.open[1]):''} Min. backen</span>${m.length?`<span class="miss">${m.map(esc).join(', ')}</span>`:''}</span><em class="${m.length?'':'da'}">${m.length?m.length+(m.length===1?' fehlt':' fehlen'):'Alles da'}</em></button>${star(r)}</li>`).join('')||`<li class="empty">${V.f==='fav'&&!favs().length?'Noch keine Favoriten. Tippe bei einem Brot auf den Stern.':'Kein Rezept passt dazu.'}</li>`;
  $('#more').hidden=l.length<=V.max;$('#more').textContent=`Weitere ${Math.min(20,l.length-V.max)} von ${l.length} anzeigen`}
 const GROUPS=['Mehle','Sauerteig und Kochstück','Weitere Zutaten'],grp=n=>/mehl|schrot/i.test(n)?0:/sauerteig$|^Kochstück/i.test(n)?1:2;
 const shelf=()=>{let last=-1;return Object.entries(P().s).map(([n,g],i)=>[n,g,i]).sort((a,b)=>grp(a[0])-grp(b[0])||(grp(a[0])?a[2]-b[2]:a[0].localeCompare(b[0],'de',{numeric:true})))
@@ -217,16 +229,18 @@ const TOUR=[
  ['v','#jars .jar','Dein Vorrat','Trag hier ein, was du zu Hause hast. Tippe die Menge ein oder nimm den Knopf für eine ganze Packung. Deinen Vorrat siehst nur du.'],
  ['v','.rem','Sauerteig auffrischen','Wenn du magst, erinnert dich das Brotbuch einmal pro Woche daran. Den Tag suchst du selbst aus.'],
  ['r','#recipes li','Das Rezeptbuch','Bei jedem Brot siehst du, ob alles da ist oder was fehlt. Tippe darauf für Zutaten, Anleitung und Zeitplan. Das Rezeptbuch ist für alle gleich.'],
- ['r','.tools','Suchen und sortieren','Such nach einem Brot oder einer Zutat, filtere nach Hauptmehl und wähle die Reihenfolge.'],
+ ['r','.tools','Suchen und sortieren','Such nach einem Brot oder einer Zutat, filtere nach Hauptmehl oder Backform und wähle die Reihenfolge.'],
  ['r','#recipes .star','Favoriten','Mit dem Stern merkst du dir deine Lieblingsbrote. Über den Filter „Favoriten“ findest du sie schnell wieder.'],
- ['b','#dayp>div','Backtag','Hier planst du alles an einem Ort. Wähl ein oder mehrere Brote aus. Das Brotbuch prüft den Vorrat für alle zusammen und schreibt dir bei Bedarf eine Einkaufsliste.'],
+ ['b','#dayp>div','Backtag','Hier planst du alles an einem Ort. Wähl ein oder mehrere Brote aus. Das Brotbuch prüft den Vorrat für alle zusammen und schreibt dir bei Bedarf eine Einkaufsliste. Bei zwei gleichen Broten stehen die Mengen zum Abwiegen je Teig da.'],
  ['b','#zpl','Zeitplan','Sag, wann du den Teig ansetzen willst oder wann das Brot fertig sein soll. Du bekommst alle Schritte mit Uhrzeit, vom Auffrischen des Sauerteigs über das Falten bis zum Backen.'],
  ['b','','Beim Backen','Startest du den Plan, steht der nächste Schritt immer groß oben und du hakst ihn ab. Ist das Brot im Ofen, läuft ein Timer, erst mit Deckel, dann ohne. Lass das Brotbuch dabei geöffnet, sonst hörst du den Ton nicht.'],
+ ['r','#propgo','Rezept vorschlagen','Hast du ein gutes Rezept? Fotografier die Seiten und schick sie hier ab. Nach der Prüfung kommt es ins Rezeptbuch für alle.'],
+ ['r','#setgo','Mit Küchenmaschine?','Schalte es in den Einstellungen ein. Dann führt dich beim Mischen ein Timer durch Stufe 1 und Stufe 2, Teig für Teig.'],
  ['r','#histgo','Historie','Hier steht, was du wann gebacken hast. Du kannst Sterne vergeben, eine Notiz schreiben und die gleichen Brote noch einmal einplanen.'],
  ['r','.foot .fb','Alles wiederfinden','Hier unten wählst du außerdem Farbe oder Hintergrundbild, liest nach, was sich in jeder Version geändert hat, und startest den Rundgang neu. Viel Spaß beim Backen!']];
 let step=0;
 const seen=q=>{const e=q&&$(q);return e&&e.offsetParent?e:null};
-function tour(){const[v,sel,h,t]=TOUR[step];if(V.view!==v||V.q||V.flour||V.f!=='all'){Object.assign(V,{view:v,q:'',flour:'',f:'all'});$('#find').value='';draw()}
+function tour(){const[v,sel,h,t]=TOUR[step];if(V.view!==v||V.q||V.flour||V.form||V.f!=='all'){Object.assign(V,{view:v,q:'',flour:'',form:'',f:'all'});$('#find').value=$('#form').value='';draw()}
  $('#tcard').innerHTML=`<small>${step+1} von ${TOUR.length}</small><h3 id="ttitle">${h}</h3><p>${t}</p><div class="row">${step===TOUR.length-1?'<span></span>':'<button id="tend">Beenden</button>'}<div class="fb">${step?'<button id="tback">Zurück</button>':''}<button class="main" id="tnext">${!step?'Los geht’s':step===TOUR.length-1?'Fertig':'Weiter'}</button></div></div>`;
  if(!$('#tour').open)$('#tour').showModal();const e=seen(sel);if(e)e.scrollIntoView({block:e.offsetHeight>innerHeight*.55?'start':'center'});else scrollTo(0,0);place();$('#tnext').focus({preventScroll:true})}
 function place(){if(!$('#tour').open)return;const e=seen(TOUR[step][1]),s=$('#spot').style,c=$('#tcard').style,H=innerHeight;
@@ -265,18 +279,17 @@ function lookInit(){const d=document.documentElement.dataset,cur=d.color||'';
  setColor(cur);const on=(n,v)=>{const e=[...document.getElementsByName(n)].find(x=>x.value===v);if(e)e.checked=true};on('mode',d.theme||'');on('color',d.color||'')}
 const hy=n=>n.replace(/([a-zäöüß]{3})(?=vollkorn|misch|brot|milch|laib|kruste|stange|brötchen)/g,'$1\u00ad');
 const daySel=(o=P().t)=>Object.entries(o).flatMap(([id,k])=>{const r=R.find(x=>x.id===id);return r&&k>0?[[r,k]]:[]});
+const weigh=sel=>sel.map(([r,k])=>`<div class="dough"><p class="lb"><b>${hy(esc(r.n))}</b></p>${k>1?`<p class="twice"><b>${k} Teige</b> Mengen für 1 Teig, also ${k}-mal einzeln abwiegen.</p>`:''}<ul class="ing">${r.ks?`<li><span>Mehlkochstück (${esc(r.ks[1])})</span><b>${fmt(r.ks[2])} g</b></li>`:''}${r.z.map(([n,g,x])=>`<li><span>${esc(n)}${x?` (${esc(x)})`:''}</span><b>${fmt(g)} g</b></li>`).join('')}</ul></div>`).join('');
 const packs=(n,g)=>Math.ceil(g/pk(n))*pk(n),kg=g=>g>=1000?`${fmt(g/1000)} kg`:`${fmt(g)} g`;
 function dayView(){
  const sel=daySel(),sum=sel.reduce((a,x)=>a+x[1],0),lack=lackAll(sel),buy=lack.filter(x=>x[1]),so=lack.filter(x=>!x[1]).map(x=>x[0]);
  $('#pick').innerHTML=sel.map(([r,k])=>`<li><b>${hy(r.n)}</b><div class="cnt"><button data-day="${r.id}" data-by="-1" aria-label="${r.n}: eins weniger">−</button><strong>${k}</strong><button data-day="${r.id}" data-by="1" aria-label="${r.n}: eins mehr" ${k>5?'disabled':''}>+</button></div></li>`).join('')||'<li class="soft">Noch kein Brot ausgewählt.</li>';
  const opt=R.filter(r=>!P().t[r.id]).sort((a,b)=>a.n.localeCompare(b.n,'de'));$('#addb').innerHTML='<option value="">Bitte wählen</option>'+opt.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');
  if(!sel.length){$('#res').innerHTML='';return}
- const tot={};for(const[r,k]of sel)for(const[n,g]of r.z)tot[n]=(tot[n]||0)+g*k;const ck=cookAll(sel);
- const row=(n,g,x)=>`<li><span>${esc(n)}${x?`<small>${x}</small>`:''}</span><b>${fmt(g)} g</b></li>`;
  $('#res').innerHTML=`<p class="state gap ${lack.length?'no':''}">${lack.length?`Für ${sum===1?'dieses Brot':`diese ${sum} Brote`} reicht dein Vorrat noch nicht.`:`Alles da für ${sum===1?'1 Brot':sum+' Brote'}.`}</p>
  ${buy.length?`<h3 class="gap">Einkaufsliste</h3><ul class="buy">${buy.map(([n,g])=>`<li><span><b>${esc(n)}</b><br>mindestens ${fmt(g)} g</span><button data-buy="${esc(n)}" data-g="${packs(n,g)}">Gekauft: + ${kg(packs(n,g))}</button></li>`).join('')}</ul><button id="copy" style="margin-top:14px">Liste kopieren</button>`:''}
  ${so.length?`<h3 class="gap">Sauerteig vorbereiten</h3><ul class="buy">${so.map(n=>`<li><span>${sourName(n)}</span><button data-buy="${n}" data-g="0">Ist da</button></li>`).join('')}</ul>`:''}
- <details class="det"><summary>Zutaten für den Teig</summary><ul class="ing need">${ck.map(([n,,g])=>row(n,g,`im Vorrat: ${fmt(P().s[n]||0)} g`)).join('')}${Object.entries(tot).map(([n,g])=>row(n,g,n==='Wasser'?'':SOUR.includes(n)?(P().s[n]?'vorhanden':P().s[ALT[n]]?ALT[n]+' ist da':'nicht da'):`im Vorrat: ${fmt(P().s[n]||0)} g`)).join('')}</ul></details>
+ <details class="det"><summary>Zutaten zum Abwiegen</summary>${weigh(sel)}</details>
 `}
 async function copyList(){const l=lackAll(daySel()).filter(x=>x[1]).map(([n,g])=>`- ${n}: mindestens ${fmt(g)} g`).join('\n');let ok=false;
  try{await navigator.clipboard.writeText(l);ok=true}catch{const a=document.createElement('textarea');a.value=l;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()}
@@ -347,6 +360,52 @@ function planDraw(){const run=!!P().run;$('#dayp').hidden=run;if(run){$('#res').
  <div class="bars">${p.bat.map(b=>`<div><small>${(b.k>1?b.k+' × ':'')+b.r.n}</small><div>${seg(b.r.rest,'b1',`Ruhe ${b.r.rest} Std.`)}${seg(b.r.proof+b.more/60,'b2',`Gare ${dur(b.r.proof*60+b.more)}`)}${seg(1,'b3',`${b.r.lid+b.r.open[0]} Min.`)}</div></div>`).join('')}</div>
  <ul class="tl">${list2(p.steps,s=>`<li class="${s.t<Date.now()-5*MIN?'past':night(new Date(s.t))?'dark':''}"><time>${HM(new Date(s.t))}</time>${icon(s.kind)}<div>${body(s,s.who.join(', '))}${night(new Date(s.t))?'<em>In der Nacht</em>':''}</div></li>`)}</ul>
  <button class="main gap" id="prun">Diesen Plan starten</button><p class="soft" style="margin-top:14px">Schon gebacken, ganz ohne Plan?</p><button id="bakeday" style="margin-top:6px" ${lackAll(sel).length?'disabled':''}>Zutaten vom Vorrat abziehen</button>`}</div></div>`}
+/* Rezeptvorschläge: Fotos einreichen, prüfen, annehmen. Eintragen ins Rezeptbuch bleibt ein eigener Schritt. */
+let PR={admin:false,items:[]},pics=[],psay='',pd=['',''];
+const pload=async()=>{try{const a=await fetch('api/proposals');if(a.ok)PR=await a.json()}catch{}pbadge()};
+const pbadge=()=>{const n=PR.admin?PR.items.filter(x=>x.status==='neu').length:0;$('#propgo').textContent=PR.admin?`Rezeptvorschläge${n?` (${n} neu)`:''}`:'Rezept vorschlagen'};
+const psend=async(u,b)=>{const a=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json','X-Brotbuch':'1'},body:JSON.stringify(b)});if(a.status===429)throw'Es warten schon viele deiner Vorschläge. Bitte warte, bis sie geprüft sind.';if(!a.ok)throw 0;PR=await a.json();pbadge()};
+const PST={neu:'Wird geprüft',ja:'Angenommen, wird eingetragen',nein:'Nicht aufgenommen'};
+function prop(){if($('#pvn'))pd=[$('#pvn').value,$('#pvo').value];const[nm,no]=pd;$('#prop').innerHTML=`<div class="row"><h2 id="pvt" tabindex="-1" autofocus>${PR.admin?'Rezeptvorschläge':'Rezept vorschlagen'}</h2><button data-pv="close">Schließen</button></div>
+ ${window.BROT_DEMO?`<div class="pwho"><span>Nur Vorschau, Ansicht von:</span><button data-pv="asmama" aria-pressed="${!PR.admin}">Mama</button><button data-pv="asme" aria-pressed="${PR.admin}">Dir</button></div>`:''}
+ ${psay?`<p class="state gap" role="status">${esc(psay)}</p>`:''}
+ ${PR.admin?'':`<div class="pform"><p>Fotografiere die Rezeptseiten. Achte darauf, dass Zutaten und Zeiten gut lesbar sind.</p>
+ <label class="btn cam" for="pvf">${pics.length?'Weitere Fotos hinzufügen':'Fotos aufnehmen oder auswählen'}</label><input id="pvf" type="file" accept="image/*" multiple>
+ ${pics.length?`<ul class="pics">${pics.map((x,i)=>`<li><img src="${x}" alt="Foto ${i+1}"><button data-pdel="${i}" aria-label="Foto ${i+1} entfernen">Entfernen</button></li>`).join('')}</ul>`:''}
+ <label for="pvn">Name des Brots</label><input id="pvn" maxlength="80" placeholder="z. B. Omas Bauernbrot" value="${esc(nm)}"><label for="pvo">Anmerkung (freiwillig)</label><textarea id="pvo" maxlength="500" rows="3" placeholder="z. B. Ich nehme etwas weniger Salz">${esc(no)}</textarea>
+ <button class="main" data-pv="send" ${pics.length?'':'disabled'}>Abschicken</button>${pics.length?'':'<p class="soft">Du brauchst mindestens ein Foto.</p>'}</div>`}
+ <h3 class="gap">${PR.admin?'Eingegangen':'Meine Vorschläge'}</h3>${PR.items.length?`<ul class="props">${PR.items.map(x=>`<li><div class="row"><b>${esc(x.name||'Ohne Namen')}</b><em class="${x.status}">${PST[x.status]}</em></div><p class="soft">${PR.admin?`Von ${esc(x.von)}, `:''}${new Date(x.t).toLocaleDateString('de-DE',{day:'numeric',month:'long'})}</p>${x.note?`<p>„${esc(x.note)}“</p>`:''}<ul class="pics">${x.img.map((u,i)=>`<li><button class="zoom" data-pz="${x.id}" data-i="${i}" aria-label="Foto ${i+1} groß ansehen"><img src="${esc(u)}" alt="Foto ${i+1}"></button></li>`).join('')}</ul>${PR.admin&&x.status==='neu'?`<div class="fb"><button class="main" data-pst="ja" data-id="${x.id}">Jo, passt</button><button data-pst="nein" data-id="${x.id}">Nicht aufnehmen</button></div>`:''}${PR.admin&&x.status!=='neu'?`<div class="fb"><button class="lnk" data-pst="neu" data-id="${x.id}">Entscheidung zurücknehmen</button></div>`:''}</li>`).join('')}</ul>`:'<p class="soft">Noch keine Vorschläge.</p>'}`}
+const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),m=new Image();m.onload=()=>{const k=Math.min(1,1800/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=Math.round(m.width*k);c.height=Math.round(m.height*k);c.getContext('2d').drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};m.onerror=()=>{URL.revokeObjectURL(u);no()};m.src=u});
+async function padd(fs){let bad=0;psay='';for(const f of fs){if(pics.length>=6){psay='Höchstens 6 Fotos je Rezept.';break}try{pics.push(await shrink(f))}catch{bad++}}if(bad)psay='Ein Foto ließ sich nicht lesen. Bitte als JPG oder PNG versuchen.';prop()}
+function propClick(b,d){
+ if(b.id==='propgo'){psay='';prop();$('#prop').showModal();$('#prop').scrollTop=0;pload().then(()=>{if($('#prop').open&&!$('#prop .big')&&!pics.length&&document.activeElement?.id!=='pvn'&&document.activeElement?.id!=='pvo')prop()});return 1}
+ if(d.pdel){pics.splice(+d.pdel,1);prop();return 1}
+ if(d.pz){if($('#pvn'))pd=[$('#pvn').value,$('#pvo').value];const x=PR.items.find(y=>y.id===d.pz);$('#prop').innerHTML=`<div class="row"><b>${esc(x.name||'Foto')}</b><button data-pv="back">Zurück</button></div><img class="big" src="${esc(x.img[+d.i])}" alt="Foto ${+d.i+1}">`;$('#prop').scrollTop=0;return 1}
+ if(d.pst){psend('api/proposals/'+d.id,{status:d.pst}).then(()=>{psay=d.pst==='ja'?'Angenommen. Jetzt muss das Rezept noch eingetragen werden.':'';prop()}).catch(()=>{psay='Das hat nicht geklappt. Bitte noch einmal versuchen.';prop()});return 1}
+ if(!d.pv)return 0;
+ if(d.pv==='close')$('#prop').close();else if(d.pv==='back')prop();
+ else if(d.pv==='asmama'||d.pv==='asme'){window.BROT_ADMIN=d.pv==='asme';psay='';pload().then(prop)}
+ else if(d.pv==='send'){b.disabled=true;psend('api/proposals',{name:$('#pvn').value.trim(),note:$('#pvo').value.trim(),img:pics}).then(()=>{pics=[];$('#pvn').value=$('#pvo').value='';psay='Danke! Dein Rezept ist angekommen und wird geprüft.';prop();$('#prop').scrollTop=0}).catch(e=>{psay=typeof e==='string'?e:'Nicht abgeschickt. Bitte Verbindung prüfen und noch einmal versuchen.';prop();$('#prop').scrollTop=0})}
+ return 1}
+/* Knet-Timer: zwei Stufen je Teig. Nicht für Brote, deren Rezept anders gemischt wird. */
+const kneadable=r=>!/nicht kneten|Knethaken|Vorteig/.test((r.steps||[]).join(' '));
+const workSet=()=>{const c=cfg();$('#mach').checked=c.mach;$('#mrow').hidden=!c.mach;$('#m1').value=c.m1;$('#m2').value=c.m2};
+let kn=null;try{kn=JSON.parse(localStorage.getItem('brot-kneten'))}catch{}
+const kset=x=>{kn=x;try{x?localStorage.setItem('brot-kneten',JSON.stringify(x)):localStorage.removeItem('brot-kneten')}catch{}};
+const doughs=sel=>sel.filter(([r])=>kneadable(r)).flatMap(([r,k])=>Array(k).fill(r.n));
+const kleft=()=>kn?.to?kn.to-Date.now():null;
+/* kn: key = Plan oder Rezept, d = Teig Nr., p = 1 Stufe 1, 2 Stufe 2, to = Ende (0 = wartet) */
+function kneadCard(key,list){if(!cfg().mach||!list.length)return'';const c=cfg(),k=kn?.key===key?kn:{key,d:0,p:1,to:0},n=list.length,all=k.d>=n,on=!!k.to,done=on&&k.to<=Date.now();
+ const nm=n>1?`Teig ${Math.min(k.d+1,n)} von ${n}: ${esc(list[Math.min(k.d,n-1)])}`:esc(list[0]);
+ if(all)return`<div class="knead ok"><small>Küchenmaschine</small><p><b>${n>1?`${n===2?'Beide':'Alle '+n} Teige sind`:'Der Teig ist'} fertig gemischt.</b></p><button data-kn="reset" data-key="${key}">Noch einmal</button></div>`;
+ return`<div class="knead ${done?'late':''}"><small>Küchenmaschine</small><p class="wh">${nm}</p><ol class="lv"><li class="${k.p===1?'cur':'ok'}"><b>Stufe 1</b>${c.m1} Min.</li><li class="${k.p===2?'cur':''}"><b>Stufe 2</b>${c.m2} Min.</li></ol>
+ ${on?`<p class="cd" data-kcd role="timer">${clock(kleft())}</p>`:''}${done?(k.p===1?`<button class="main" data-kn="2" data-key="${key}">Auf Stufe 2 gestellt: ${c.m2} Min. starten</button>`:`<button class="main" data-kn="next" data-key="${key}">${k.d+1<n?'Teig ist fertig, weiter mit dem nächsten':'Teig ist fertig'}</button>`)
+ :on?`<div class="fb"><button data-kn="reset1" data-key="${key}">Abbrechen</button>${window.BROT_DEMO?`<button data-kn="skip" data-key="${key}">Nur Vorschau: vorspulen</button>`:''}</div>`:`<button class="main" data-kn="1" data-key="${key}">Stufe 1 läuft: ${c.m1} Min. starten</button>`}</div>`}
+function kneadDo(a,key){const c=cfg(),k=kn?.key===key?kn:{key,d:0,p:1,to:0};audio();
+ if(a==='1'||a==='2')kset({...k,p:+a,to:Date.now()+(a==='1'?c.m1:c.m2)*MIN,rang:0});
+ else if(a==='skip')kset({...k,to:Date.now()+3000});else if(a==='reset1')kset({...k,p:1,to:0});else if(a==='reset')kset(null);else kset({...k,d:k.d+1,p:1,to:0});kneadDraw()}
+function kneadDraw(){const e=$('#kdlg');if($('#dlg').open&&e&&cur)e.innerHTML=kneadCard('r-'+cur.id,Array(loaves).fill(cur.n));else if(V.view==='b'&&P().run)planView()}
+setInterval(()=>{const l=kleft();if(l===null)return;for(const e of document.querySelectorAll('[data-kcd]'))e.textContent=clock(l);if(l<=0&&!kn.rang){kset({...kn,rang:1});kneadDraw()}if(l<=0&&l>-60000)beep()},1000);
 /* Backtimer: läuft immer bis zum nächsten Schritt "Deckel ab" oder "herausholen". */
 let snd=null,lock=null,rang='';
 const left=()=>{const t=P().run?.tm;return t?t.to-Date.now():null},clock=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
@@ -364,7 +423,7 @@ function moveTimer(ms){const r=P().run,d=Math.max(ms,Date.now()-r.tm.to);for(con
 /* Bildschirm bleibt an: beim Backtimer immer, beim Rezept und laufenden Plan bis 30 Min. nach der letzten Berührung. */
 let quiet='',touch=Date.now();
 for(const e of['pointerdown','touchmove','wheel','keydown'])addEventListener(e,()=>touch=Date.now(),{passive:true,capture:true});
-function ticker(){if(!S.p.length)return;const t=P().run?.tm,ms=left();wake(!document.hidden&&(!!t||(Date.now()-touch<30*MIN&&($('#dlg').open||V.view==='b'&&!!P().run))));if(!t){document.title='Unser Brotbuch';return}
+function ticker(){if(!S.p.length)return;const t=P().run?.tm,ms=left();wake(!document.hidden&&(!!t||kleft()>0||(Date.now()-touch<30*MIN&&($('#dlg').open||V.view==='b'&&!!P().run))));if(!t){document.title='Unser Brotbuch';return}
  const done=ms<=0,key=P().run.id+'-'+t.to;for(const e of document.querySelectorAll('[data-cd]'))e.textContent=done?'00:00':clock(ms);
  const b=$('#tbar');if(b)b.style.width=Math.min(100,100*(Date.now()-t.from)/Math.max(1,t.to-t.from))+'%';
  document.title=(done?'Zeit ist um!':clock(ms))+' Unser Brotbuch';
@@ -375,30 +434,33 @@ function timerCard(){const r=P().run,t=r.tm;if(!t)return'';const s=r.steps[t.i],
  return `<div class="next timer ${done?'late':''}"><small>${done?'Zeit ist um!':s.kind==='lid'?'Backt mit Deckel':r.steps.some((x,k)=>k<t.i&&x.kind==='lid'&&x.d&&x.who===s.who)?'Backt ohne Deckel':'Backt'}</small><p class="cd" data-cd role="timer">${clock(left())}</p><div class="tb"><i id="tbar"></i></div>${icon(s.kind)}<div class="nb"><span>${done?'Jetzt':'Danach um '+HM(new Date(t.to))}</span>${body(s,s.who)}</div>
  <button class="main" data-step="${t.i}">${label(t.i)}</button><div class="fb tbtn"><button data-tadd="-1">− 1 Min.</button><button data-tadd="1">+ 1 Min.</button>${done&&quiet!==key?'<button id="tquiet">Ton aus</button>':''}${window.BROT_DEMO&&!done?'<button data-tadd="skip">Nur Vorschau: vorspulen</button>':''}</div></div>`}
 function runView(el){const run=P().run,st=run.steps,tm=run.tm,i=st.findIndex((s,k)=>!s.d&&k!==tm?.i&&(!tm||s.t<tm.to)),nx=st[i],late=nx&&nx.t<Date.now()-10*MIN;
- el.innerHTML=`<div class="zg"><div>${timerCard()}${nx?`<div class="next ${late?'late':''}"><small>${late?'Jetzt fällig':'Als Nächstes'}</small><p class="nt">${WHEN(new Date(nx.t))}</p>${icon(nx.kind)}<div class="nb">${body(nx,nx.who)}</div><button class="${tm?'':'main'}" data-step="${i}">${label(i)}</button></div>`:''}${nx||tm?`
+ el.innerHTML=`<div class="zg"><div>${timerCard()}${nx?`<div class="next ${late?'late':''}"><small>${late?'Jetzt fällig':'Als Nächstes'}</small><p class="nt">${WHEN(new Date(nx.t))}</p>${icon(nx.kind)}<div class="nb">${body(nx,nx.who)}</div>${nx.kind==='mix'?kneadCard('p-'+run.id,doughs(daySel(run.sel))):''}<button class="${tm?'':'main'}" data-step="${i}">${label(i)}</button></div>`:''}${nx||tm?`
  ${V.ask?`<div class="ask"><p>Du bist ${dur(Math.abs(V.ask))} ${V.ask>0?'später':'früher'} dran als geplant. Alle weiteren Schritte verschieben?</p><div class="fb"><button class="main" data-shift="${V.ask}">Ja, verschieben</button><button id="noask">Nein</button></div></div>`:''}
  ${tm?'':`<p class="lb">Alles Weitere verschieben</p><div class="fb"><button data-shift="-15">15 Min. früher</button><button data-shift="15">15 Min. später</button></div>`}
  ${location.pathname.includes('hassio_ingress')?'':'<p class="lb">Erinnerungen</p><a class="btn alt" id="pics" href="api/plan.ics">Alle Schritte in den Kalender</a>'}`
  :`<p class="state">Alles geschafft. Guten Appetit!</p><button class="main gap" id="bakeday" >Abziehen und in die Historie eintragen</button>`}
- <details class="det"><summary>Zutaten zum Abwiegen</summary>${daySel(run.sel).map(([r,k])=>`<p class="lb"><b>${k>1?k+' × ':''}${r.n}</b></p><ul class="ing">${r.ks?`<li><span>Mehlkochstück</span><b>${fmt(r.ks[2]*k)} g</b></li>`:''}${r.z.map(([n,g,x])=>`<li><span>${n}${x?` (${x})`:''}</span><b>${fmt(g*k)} g</b></li>`).join('')}</ul>`).join('')}</details>
+ <details class="det"><summary>Zutaten zum Abwiegen</summary>${weigh(daySel(run.sel))}</details>
  <button class="lnk" id="pstop" style="margin-top:18px">Plan beenden</button></div>
  <ul class="tl run">${list2(st,(s,k)=>`<li class="${s.d?'ok':k===(tm?tm.i:i)?'cur':''}"><time>${HM(new Date(s.t))}</time>${icon(s.kind)}<div>${body(s,s.who)}</div><input type="checkbox" data-done="${k}" ${s.d?'checked':''} aria-label="${esc(s.x)} erledigt"></li>`)}</ul></div>`}
 function nextBar(){const run=P().run,nx=run?.steps.find(s=>!s.d);$('#nextb').hidden=!nx||V.view==='b';if(run?.tm&&nx){const s=run.steps[run.tm.i];$('#nextt').innerHTML=`<span data-cd>${clock(left())}</span> ${left()>0?'bis:':'Zeit ist um:'} ${esc(s.x)}`;return}if(nx)$('#nextt').textContent=`${nx.t<Date.now()-10*MIN?'Jetzt fällig':'Als Nächstes'}, ${WHEN(new Date(nx.t))}: ${nx.x}`}
 function tick(k,on){const s=P().run.steps[k];s.d=on;if(on&&P().run.tm?.i===k)P().run.tm=null;V.ask=0;if(on&&['mix','form'].includes(s.kind)){const m=Math.round((Date.now()-s.t)/MIN/5)*5;if(Math.abs(m)>=15&&Math.abs(m)<=720&&P().run.steps.some(x=>!x.d))V.ask=m}draw()}
 function show(){const r=cur,m=missing(r,loaves);
  const kc=cook(r,loaves);
- const st=r.steps||[...(r.ks?[kc?`Kochstück: ${KM*kc} g ${r.ks[1]} und ${KSALZ*kc} g Salz klümpchenfrei in ${KW*kc} g Wasser rühren. Unter Rühren aufkochen, bis es dick wie Pudding ist. In eine Schüssel füllen, Folie direkt auf die Oberfläche legen und 2–24 Stunden bei Raumtemperatur ganz auskühlen lassen.`:'Das fertige Kochstück aus dem Vorrat nehmen, Gefrorenes vorher auftauen.']:[]),`Alle Zutaten abwiegen und ${r.hand} gleichmäßig vermischen.`,`Abgedeckt ${r.rest} Stunden bei 18–20 °C ruhen lassen. Dabei ${r.fold.map(x=>`nach ${x[0]}–${x[1]} Stunden`).join(' und noch einmal ')} dehnen und falten.`,r.form,'Mit der glatten Seite nach oben in einen bemehlten Gärkorb oder eine Schüssel mit bemehltem Tuch legen.',`Abgedeckt ${r.proof} ${r.proof===1?'Stunde':'Stunden'} bei Raumtemperatur reifen lassen.`,'Ofen samt Gusseisentopf auf 250 °C vorheizen.',`Teigling in den heißen Topf stürzen, auf 230 °C herunterschalten und ${r.lid} Minuten mit Deckel backen. Dann ohne Deckel weitere ${r.open[0]}${r.open[1]>r.open[0]?'–'+r.open[1]:''} Minuten backen.`,'Auf einem Gitterrost auskühlen lassen.'];
- const lk=new Map(lackAll([[r,loaves]])),inZ=n=>r.z.some(z=>z[0]===n),li=(n,label,g,kst)=>{const l=lk.has(n)&&!(kst&&inZ(n)),d=lk.get(n);return `<li class="${l?'lack':''}"><span>${label}${l?`<small>${d?`es fehlen ${fmt(d)} g`:'nicht da'}</small>`:''}</span><b>${fmt(g)} g</b></li>`};
+ const st=r.steps?[...r.steps]:[...(r.ks?[kc?`Kochstück: ${KM*kc} g ${r.ks[1]} und ${KSALZ*kc} g Salz klümpchenfrei in ${KW*kc} g Wasser rühren. Unter Rühren aufkochen, bis es dick wie Pudding ist. In eine Schüssel füllen, Folie direkt auf die Oberfläche legen und 2–24 Stunden bei Raumtemperatur ganz auskühlen lassen.`:'Das fertige Kochstück aus dem Vorrat nehmen, Gefrorenes vorher auftauen.']:[]),`Alle Zutaten abwiegen und ${r.hand} gleichmäßig vermischen.`,`Abgedeckt ${r.rest} Stunden bei 18–20 °C ruhen lassen. Dabei ${r.fold.map(x=>`nach ${x[0]}–${x[1]} Stunden`).join(' und noch einmal ')} dehnen und falten.`,r.form,'Mit der glatten Seite nach oben in einen bemehlten Gärkorb oder eine Schüssel mit bemehltem Tuch legen.',`Abgedeckt ${r.proof} ${r.proof===1?'Stunde':'Stunden'} bei Raumtemperatur reifen lassen.`,'Ofen samt Gusseisentopf auf 250 °C vorheizen.',`Teigling in den heißen Topf stürzen, auf 230 °C herunterschalten und ${r.lid} Minuten mit Deckel backen. Dann ohne Deckel weitere ${r.open[0]}${r.open[1]>r.open[0]?'–'+r.open[1]:''} Minuten backen.`,'Auf einem Gitterrost auskühlen lassen.'];
+ if(cfg().mach&&kneadable(r)){const i=st.findIndex(x=>/^Alle Zutaten abwiegen/.test(x));if(i>=0)st[i]=`Alle Zutaten abwiegen und in der Küchenmaschine mischen: 5–6 Minuten auf Stufe 1, dann 1–2 Minuten auf Stufe 2.`}
+ const lk=new Map(lackAll([[r,loaves]])),inZ=n=>r.z.some(z=>z[0]===n),li=(n,label,g,kst)=>{const l=lk.has(n)&&!(kst&&inZ(n)),d=lk.get(n);return `<li class="${l?'lack':''}"><span>${label}${l?`<small>${d?`es fehlen ${fmt(d)} g`:'nicht da'}</small>`:''}${loaves>1&&!kst?`<small class="per">je Teig ${fmt(g/loaves)} g</small>`:''}</span><b>${fmt(g)} g</b></li>`};
  $('#dlg').innerHTML=`<div class="row"><div class="head"><h2 id="dtitle" tabindex="-1" autofocus>${hy(r.n)}</h2>${star(r)}</div><button id="close">Schließen</button></div>
  <div class="two"><div><h4>Zutaten</h4><div class="cnt"><button data-l="-1" aria-label="Ein Brot weniger">−</button><strong>${loaves} ${loaves===1?'Brot':'Brote'}</strong><button data-l="1" aria-label="Ein Brot mehr">+</button></div><p class="soft">Je Laib ${r.w}</p>${last(r.id)?`<p class="soft">${last(r.id)}</p>`:''}<p class="have ${m.length?'miss':''}">${m.length?`${m.length} ${m.length===1?'Zutat fehlt':'Zutaten fehlen'}`:'Alles da'}</p><ul class="ing">${r.ks?`<li><span>Mehlkochstück (${r.ks[1]})</span><b>${fmt(r.ks[2]*loaves)} g</b></li>`:''}${r.z.map(([n,g,x])=>li(n,n+(x?` (${x})`:ALT[n]?` (oder ${ALT[n]})`:''),g*loaves)).join('')}</ul>${r.ks?`<h4 style="margin-top:20px">Für das Kochstück</h4>${kc?`<ul class="ing">${[[r.ks[1],KM],['Wasser',KW],['Salz',KSALZ]].map(([n,g])=>li(n,n,g*kc,1)).join('')}</ul><p class="soft">Ergibt ca. ${fmt(KG*kc)} g. Das Salz fürs Brot steckt schon darin.</p>`:'<p>Du hast genug im Vorrat.</p>'}<p class="soft">Hält bei 5 °C bis zu 7 Tage und lässt sich portionsweise einfrieren.</p>`:''}</div>
- <div><h4>So geht’s</h4><ol class="steps">${st.map(x=>`<li>${x}</li>`).join('')}</ol>${loaves>1?'<p class="soft">Die Backzeit gilt je Brot in einem eigenen Topf oder einer eigenen Form.</p>':''}</div></div>
+ <div><h4>So geht’s</h4><div id="kdlg">${kneadable(r)?kneadCard('r-'+r.id,Array(loaves).fill(r.n)):''}</div><ol class="steps">${st.map(x=>`<li>${x}</li>`).join('')}</ol>${loaves>1?'<p class="soft">Die Backzeit gilt je Brot in einem eigenen Topf oder einer eigenen Form.</p>':''}</div></div>
  <div style="margin-top:24px"><h3>Zeitplan</h3><p style="margin-top:8px">Vom Mischen bis zum fertigen Brot dauert es ${dur((r.rest+r.proof)*60+r.lid+r.open[0])}${kc?', dazu vorher das Kochstück':''}.</p><button id="plango" style="margin-top:10px">Zeitplan für dieses Brot</button></div>
  <div style="margin-top:22px"><p class="${m.length?'miss':'soft'}">${m.length?'Es fehlen: '+m.map(esc).join(', '):'„Gebacken“ zieht die Zutaten vom Vorrat ab. Der Sauerteig bleibt stehen, weil du ihn ja auffrischst.'}</p><button class="main" id="bake" style="margin-top:10px" ${m.length?'disabled':''}>Gebacken, vom Vorrat abziehen</button> <button id="today" style="margin-top:10px">Für den Backtag vormerken</button></div>`;}
 const toast=t=>{$('#toast span').textContent=t;$('#undo').hidden=!undo;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,12000)};
 const remember=()=>undo=JSON.stringify(S);
 document.addEventListener('click',()=>{if(S.p.length&&P().run?.tm)audio()},true);
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target.matches('#dlg,#news,#set,#hist'))e.target.close();return}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target.matches('#dlg,#news,#set,#hist,#prop'))e.target.close();return}
  const d=b.dataset,s=P().s,k=i=>Object.keys(s)[i];
+ if(d.kn){kneadDo(d.kn,d.key);return}
+ if(propClick(b,d))return;
  if(d.view){V.view=d.view;V.ask=0;draw();scrollTo(0,0)}
  else if(d.fav){const a=favs(),i=a.indexOf(d.fav),dl=$('#dlg').open;i<0?a.push(d.fav):a.splice(i,1);save();if(dl)b.setAttribute('aria-pressed',i<0);list();if(!dl)$(`#recipes [data-fav="${d.fav}"]`)?.focus()}
  else if(d.f){V.f=d.f;V.max=20;list();$(`[data-f="${d.f}"]`).focus()}
@@ -431,7 +493,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  else if(d.rate){const x=P().h[+d.rate];x.st=x.st===+d.v?0:+d.v;save();const y=$('#hist').scrollTop;hist();$('#hist').scrollTop=y;$(`[data-rate="${d.rate}"][data-v="${d.v}"]`).focus({preventScroll:true})}
  else if(d.again){const x=P().h[+d.again];$('#hist').close();V.view='b';if(P().run){draw();undo=null;toast('Es läuft schon ein Plan. Beende ihn zuerst.')}else{remember();P().t=Object.fromEntries(Object.entries(x.sel).filter(([id])=>R.some(r=>r.id===id)));V.fix=false;draw();toast('In den Backtag übernommen.')}scrollTo(0,0)}
  else if(d.hdel){if(b.dataset.sure){P().h.splice(+d.hdel,1);draw();hist()}else{b.dataset.sure='1';b.textContent='Wirklich entfernen?'}}
- else if(b.id==='setgo')$('#set').showModal();
+ else if(b.id==='setgo'){workSet();$('#set').showModal()}
  else if(b.id==='sclose')$('#set').close();
  else if(b.id==='notes')news(LOG,'Versionshinweise');
  else if(b.id==='nclose')$('#news').close();
@@ -445,10 +507,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
 document.addEventListener('change',e=>{const q=e.target.dataset.q;if(q!==undefined){P().s[Object.keys(P().s)[q]]=Math.max(0,Math.round(+e.target.value||0));setTimeout(()=>{const f=document.activeElement?.id;draw();if(f)document.getElementById(f)?.focus()})}
  if(e.target.id==='ron'||e.target.id==='rday'){const q=rem(),y=iso(day(-1));q.on=$('#ron').checked;q.day=+$('#rday').value;q.ref=q.last>y?q.last:y;reminder();save()}
  if(e.target.id==='addb'&&e.target.value){P().t[e.target.value]=1;draw();$('#addb').focus()}
+ if(e.target.id==='pvf'&&e.target.files.length){padd([...e.target.files]);return}
  if(e.target.id==='ctime')reminder();
  const t=e.target,c=S.p.length&&cfg();
  if(t.dataset.note){P().h[+t.dataset.note].no=t.value.trim().slice(0,500);save()}
  if(t.id==='pat'){V.at=t.value;V.fix=true;planView()}
+ if(t.id==='mach'){c.mach=t.checked;workSet();draw()}
+ if(t.id==='m1'||t.id==='m2'){c[t.id]=+t.value;draw()}
  if(t.id==='psour'){c.sour=t.checked;draw()}
  if(t.id==='psh'){c.sh=Math.min(48,Math.max(1,Math.round(+t.value||24)));draw()}
  if(t.id==='pnight'){c.night=t.checked;draw()}
@@ -459,9 +524,9 @@ setInterval(()=>{if(S.p.length&&P().run&&!document.hidden&&!document.querySelect
 lookInit();
 $('#opts').addEventListener('change',e=>{const {name,value}=e.target,k=name==='mode'?'brot-look':'brot-color';if(name==='mode')setMode(value);else setColor(value);try{value?localStorage.setItem(k,value):localStorage.removeItem(k)}catch{}});
 $('#find').addEventListener('input',e=>{V.q=e.target.value;V.max=20;list()});
-for(const k of ['flour','sort'])$('#'+k).addEventListener('change',e=>{V[k]=e.target.value;V.max=20;list()});
+for(const k of ['flour','form','sort'])$('#'+k).addEventListener('change',e=>{V[k]=e.target.value;V.max=20;list()});
 $('#add').addEventListener('submit',e=>{e.preventDefault();const n=$('#nname').value.trim();if(!n)return;const s=P().s,f=Object.keys(s).find(x=>x.toLowerCase()===n.toLowerCase())||n;s[f]=SOUR.includes(f)?1:(s[f]||0)+Math.max(0,Math.round(+$('#ngram').value||0));e.target.reset();draw()});
-pull(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.p.length)pull()})}
+pull(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.p.length){pull();if(!document.querySelector('dialog[open]'))pload()}})}
 </script>
 </body>
 </html>

@@ -1,5 +1,13 @@
 # Änderungen
 
+## 3.1.0 (29.12.2026)
+
+- Topf oder Kastenform: Das Bild in der Rezeptliste zeigt jetzt, worin ein Brot gebacken wird. Dazu gibt es den Filter "Backform".
+- Zutaten zum Abwiegen stehen im "Backtag" jetzt je Teig, nicht mehr zusammengezählt. Die Einkaufsliste rechnet weiter alles zusammen.
+- Neu in den Einstellungen: "Ich arbeite mit Küchenmaschine". Beim Mischen führt dich dann ein Timer durch Stufe 1 und Stufe 2, Teig für Teig.
+- Rezept vorschlagen: Rezeptseiten fotografieren und abschicken, der Knopf ist ganz unten. Nach der Prüfung kommt das Rezept ins Rezeptbuch.
+- Rundgang um die neuen Funktionen ergänzt.
+
 ## 3.0.1 (29.12.2026)
 
 - Der Bildschirm bleibt jetzt an, solange ein Rezept offen ist oder du bei laufendem Plan im "Backtag" bist. Nach 30 Minuten ohne Berührung darf er sich wieder sperren. Beim Backtimer bleibt er wie bisher durchgehend an.

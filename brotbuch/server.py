@@ -1,6 +1,6 @@
 """Unser Brotbuch: kleiner Server für Home Assistant.
 Port 8099: nur Home Assistant (Ingress). Port 8080: nur mit gültiger Cloudflare-Access-Anmeldung."""
-import json, os, re, signal, sys, threading, time, urllib.request
+import base64, json, os, re, secrets, signal, sys, threading, time, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import parse_qs
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -10,7 +10,11 @@ DATA = os.environ.get("BROT_DATA", "/data")
 INGRESS = os.environ.get("BROT_INGRESS", "172.30.32.2")
 STATE = os.path.join(DATA, "brotbuch.json")
 RECIPES = os.path.join(DATA, "rezepte.json")
+PROPOSALS = os.path.join(DATA, "vorschlaege.json")
+PHOTOS = os.path.join(DATA, "vorschlaege")
+MAX_PHOTOS, MAX_OPEN, MAX_PROPOSALS = 6, 10, 300
 LOCK = threading.Lock()
+UPLOAD = threading.Lock()  # große Uploads nacheinander, damit der Speicher reicht
 try:
     with open(os.path.join(DATA, "options.json"), encoding="utf8") as f:
         OPT = json.load(f)
@@ -63,7 +67,7 @@ def clean_cfg(c):
     """Vorgaben für den Zeitplan."""
     hm = lambda x, e: x if isinstance(x, str) and re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", x) else e
     whole = lambda x, lo, hi, e: x if type(x) is int and lo <= x <= hi else e
-    return {"cap": whole(c.get("cap"), 1, 4, 1), "sour": c.get("sour") is not False, "sh": whole(c.get("sh"), 1, 48, 24), "night": c.get("night") is True, "from": hm(c.get("from"), "22:00"), "to": hm(c.get("to"), "06:00")}
+    return {"mach": c.get("mach") is True, "m1": whole(c.get("m1"), 5, 6, 6), "m2": whole(c.get("m2"), 1, 2, 2), "cap": whole(c.get("cap"), 1, 4, 1), "sour": c.get("sour") is not False, "sh": whole(c.get("sh"), 1, 48, 24), "night": c.get("night") is True, "from": hm(c.get("from"), "22:00"), "to": hm(c.get("to"), "06:00")}
 
 
 def clean_run(run):
@@ -153,6 +157,34 @@ def clean_recipes(rs):
     return rs
 
 
+def proposals():
+    if not os.path.exists(PROPOSALS):
+        return []
+    with open(PROPOSALS, encoding="utf8") as f:
+        return json.load(f)
+
+
+def visible(me):
+    """Der Besitzer sieht alle Vorschläge, alle anderen nur ihre eigenen."""
+    return {"admin": me == "owner", "items": [{"id": x["id"], "von": "dir" if x["von"] == "owner" else x["von"], "t": x["t"], "status": x["status"], "name": x["name"], "note": x["note"], "img": [f"api/proposals/{x['id']}/{i}" for i in range(x["n"])]} for x in reversed(proposals()) if me == "owner" or x["von"] == me]}
+
+
+def clean_proposal(q):
+    """Name, Anmerkung und Fotos. Angenommen wird nur JPEG, das Handy wandelt vorher um."""
+    name, note, img = q["name"], q["note"], q["img"]
+    if not (isinstance(name, str) and len(name) <= 80 and isinstance(note, str) and len(note) <= 500 and isinstance(img, list) and 0 < len(img) <= MAX_PHOTOS):
+        raise ValueError("Angaben")
+    out = []
+    for x in img:
+        if not (isinstance(x, str) and x.startswith("data:image/jpeg;base64,")):
+            raise ValueError("Foto")
+        b = base64.b64decode(x[23:], validate=True)
+        if not b.startswith(b"\xff\xd8\xff") or len(b) > 3_000_000:
+            raise ValueError("Foto")
+        out.append(b)
+    return name.strip(), note.strip(), out
+
+
 def calendar(wd, at, now):
     """Wöchentlicher Termin in Ortszeit des Handys (ohne Zeitzone), nächster passender Wochentag."""
     d = now.date()
@@ -235,6 +267,19 @@ class Base(BaseHTTPRequestHandler):
             if not run:
                 return self.send(404, "Es läuft gerade kein Plan.".encode(), "text/plain; charset=utf-8")
             return self.send(200, plan_calendar(run), "text/calendar; charset=utf-8", {"Content-Disposition": 'inline; filename="backplan.ics"'})
+        if not put and path == "/api/proposals":
+            with LOCK:
+                return self.send(200, visible(me))
+        if not put and (m := re.fullmatch(r"/api/proposals/([0-9a-f]{16})/([0-5])", path)):
+            with LOCK:
+                ok = any(x["id"] == m[1] and int(m[2]) < x["n"] and me in ("owner", x["von"]) for x in proposals())
+            try:
+                if not ok:
+                    raise FileNotFoundError
+                with open(os.path.join(PHOTOS, f"{m[1]}-{m[2]}.jpg"), "rb") as f:
+                    return self.send(200, f.read(), "image/jpeg", {"Cache-Control": "private, max-age=86400"})
+            except FileNotFoundError:
+                return self.send(404, {"error": "Nicht gefunden"})
         if not put and path == "/api/changes":
             return self.send(200, CHANGES)
         if not put and path == "/api/recipes":
@@ -274,6 +319,51 @@ class Base(BaseHTTPRequestHandler):
 
     def do_GET(self):
         self.handle_any(False)
+
+    def do_POST(self):
+        """Rezept vorschlagen (alle) oder über einen Vorschlag entscheiden (nur der Besitzer)."""
+        self.close_connection = True
+        try:
+            me = self.who()
+        except Exception as e:
+            print("Zugang abgelehnt:", type(e).__name__)
+            me = None
+        if me is None:
+            return self.send(403, "Kein Zugang.".encode(), "text/plain; charset=utf-8")
+        m = re.fullmatch(r"/api/proposals(?:/([0-9a-f]{16}))?", "/" + self.path.split("?")[0].strip("/"))
+        if not m or m[1] and me != "owner":
+            return self.send(404, {"error": "Nicht gefunden"})
+        try:
+            n = int(self.headers.get("Content-Length", 0))
+            if self.headers.get("X-Brotbuch") != "1" or not 0 < n <= (1000 if m[1] else 16_000_000):
+                raise ValueError("Anfrage")
+            if m[1]:
+                status = json.loads(self.rfile.read(n))["status"]
+                if status not in ("neu", "ja", "nein"):
+                    raise ValueError("Status")
+                with LOCK:
+                    ps = proposals()
+                    hit = [x for x in ps if x["id"] == m[1]]
+                    if hit:
+                        hit[0]["status"] = status
+                        store(ps, PROPOSALS)
+                    return self.send(200 if hit else 404, visible(me) if hit else {"error": "Nicht gefunden"})
+            with UPLOAD:
+                name, note, img = clean_proposal(json.loads(self.rfile.read(n)))
+                with LOCK:
+                    ps = proposals()
+                    if len(ps) >= MAX_PROPOSALS or sum(x["von"] == me and x["status"] == "neu" for x in ps) >= MAX_OPEN:
+                        return self.send(429, {"error": "Zu viele offene Vorschläge"})
+                    i = secrets.token_hex(8)
+                    os.makedirs(PHOTOS, exist_ok=True)
+                    for k, b in enumerate(img):
+                        with open(os.path.join(PHOTOS, f"{i}-{k}.jpg"), "wb") as f:
+                            f.write(b)
+                    ps.append({"id": i, "von": me, "t": int(time.time() * 1000), "status": "neu", "name": name, "note": note, "n": len(img)})
+                    store(ps, PROPOSALS)
+                    return self.send(200, visible(me))
+        except (ValueError, KeyError, TypeError) as e:
+            return self.send(400, {"error": "Ungültig", "grund": str(e)[:200]})
 
     def do_PUT(self):
         self.handle_any(True)
