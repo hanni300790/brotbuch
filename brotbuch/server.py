@@ -31,6 +31,8 @@ KEYS = jwt.PyJWKClient(f"https://{TEAM}/cdn-cgi/access/certs", cache_keys=True) 
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html"), "rb") as f:
     PAGE = f.read()
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "icon.png"), "rb") as f:
+    ICON = f.read()
 
 
 def changes(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "CHANGELOG.md")):
@@ -251,6 +253,8 @@ class Base(BaseHTTPRequestHandler):
         path = "/" + self.path.split("?")[0].strip("/")
         if not put and path in ("/", "/index.html"):
             return self.send(200, PAGE, "text/html; charset=utf-8")
+        if not put and path in ("/apple-touch-icon.png", "/apple-touch-icon-precomposed.png", "/favicon.ico"):
+            return self.send(200, ICON, "image/png", {"Cache-Control": "private, max-age=86400"})
         if not put and path == "/api/state":
             with LOCK:
                 mine = load()["u"].get(me, {"v": 0, "d": None})

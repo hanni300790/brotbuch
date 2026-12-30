@@ -1,5 +1,9 @@
 # Änderungen
 
+## 3.1.1 (30.12.2026)
+
+- Eigenes Logo für den Home-Bildschirm. Damit es erscheint, das alte Symbol löschen und das Brotbuch in Safari neu zum Home-Bildschirm hinzufügen.
+
 ## 3.1.0 (29.12.2026)
 
 - Topf oder Kastenform: Das Bild in der Rezeptliste zeigt jetzt, worin ein Brot gebacken wird. Dazu gibt es den Filter "Backform".
